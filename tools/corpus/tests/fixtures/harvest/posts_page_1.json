@@ -1,0 +1,27 @@
+{
+  "data": [
+    {
+      "id": "post_a",
+      "author": "first_applicant",
+      "author_fullname": "t2_first",
+      "subreddit": "f1visa",
+      "created_utc": 1704153600,
+      "title": "F1 visa interview experience - approved",
+      "selftext": "VO: Why this university? Contact me at applicant@example.com",
+      "permalink": "/r/f1visa/comments/post_a/example/",
+      "score": 12,
+      "num_comments": 2
+    },
+    {
+      "id": "post_b",
+      "author": "second_applicant",
+      "subreddit": "f1visa",
+      "created_utc": 1704240000,
+      "title": "Common F1 visa interview questions",
+      "selftext": "Why the US? Who is funding you? What will you study? Why return?",
+      "permalink": "/r/f1visa/comments/post_b/example/",
+      "score": 8,
+      "num_comments": 1
+    }
+  ]
+}

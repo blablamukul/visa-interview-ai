@@ -1,0 +1,26 @@
+{
+  "data": [
+    {
+      "id": "post_b",
+      "author": "second_applicant",
+      "subreddit": "f1visa",
+      "created_utc": 1704240000,
+      "title": "Common F1 visa interview questions",
+      "selftext": "Why the US? Who is funding you? What will you study? Why return?",
+      "permalink": "/r/f1visa/comments/post_b/example/",
+      "score": 8,
+      "num_comments": 1
+    },
+    {
+      "id": "post_c",
+      "author": "third_applicant",
+      "subreddit": "f1visa",
+      "created_utc": 1704326400,
+      "title": "F1 refusal under 214(b): what went wrong?",
+      "selftext": "My visa was refused. u/helper said to call +1 (415) 555-0188.",
+      "permalink": "/r/f1visa/comments/post_c/example/",
+      "score": 4,
+      "num_comments": 3
+    }
+  ]
+}

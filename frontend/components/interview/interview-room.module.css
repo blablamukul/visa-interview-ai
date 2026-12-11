@@ -1,0 +1,432 @@
+.room {
+  min-height: 100dvh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background:
+    radial-gradient(
+      ellipse at 50% 44%,
+      rgb(20 24 33 / 0.72) 0%,
+      rgb(12 14 19 / 0) 56%
+    ),
+    #0c0e13;
+  color: #e9e6de;
+}
+
+.roomContent {
+  display: grid;
+  width: min(100%, 1120px);
+  min-height: 100dvh;
+  margin-inline: auto;
+  padding:
+    max(12px, env(safe-area-inset-top)) 16px
+    max(12px, env(safe-area-inset-bottom));
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+}
+
+.topRail {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.endButton {
+  min-height: 44px;
+  padding-inline: 12px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: #8b887e;
+  cursor: pointer;
+  font-family: var(--font-general-sans), sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1rem;
+  transition:
+    border-color 150ms cubic-bezier(0.2, 0, 0, 1),
+    color 150ms cubic-bezier(0.2, 0, 0, 1),
+    transform 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.endButton:hover:not(:disabled) {
+  border-color: rgb(233 230 222 / 0.14);
+  color: #e9e6de;
+}
+
+.endButton:focus-visible,
+.recoveryButton:focus-visible,
+.dialogSecondaryButton:focus-visible,
+.dialogPrimaryButton:focus-visible {
+  outline: 2px solid #e9e6de;
+  outline-offset: 2px;
+}
+
+.endButton:active:not(:disabled),
+.recoveryButton:active,
+.dialogSecondaryButton:active,
+.dialogPrimaryButton:active {
+  transform: translateY(1px);
+}
+
+.endButton:disabled {
+  cursor: default;
+  opacity: 0.42;
+}
+
+.stage {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding-block: 12px 20px;
+}
+
+.presenceRoot {
+  --presence-opacity: 0.15;
+  --presence-scale: 0.96;
+
+  position: relative;
+  isolation: isolate;
+  width: clamp(168px, 25vw, 256px);
+  height: clamp(328px, 57dvh, 592px);
+  animation: room-enter 250ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.presenceGlow,
+.interruptionGlow {
+  position: absolute;
+  z-index: -2;
+  inset: 3% -72%;
+  pointer-events: none;
+  transform: scale(var(--presence-scale));
+}
+
+.presenceGlow {
+  background: radial-gradient(
+    ellipse at center,
+    rgb(217 164 65 / 1) 0%,
+    rgb(217 164 65 / 0.46) 34%,
+    rgb(217 164 65 / 0) 70%
+  );
+  opacity: var(--presence-opacity);
+  transition:
+    opacity 75ms cubic-bezier(0.2, 0, 0, 1),
+    transform 75ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.interruptionGlow {
+  inset: 13% -48%;
+  background: radial-gradient(
+    ellipse at center,
+    rgb(168 190 222 / 0.34) 0%,
+    rgb(168 190 222 / 0.14) 24%,
+    rgb(168 190 222 / 0) 57%
+  );
+  opacity: 0;
+}
+
+.interruptionGlowActive {
+  animation: interruption-sharpen 1000ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.presenceGlass {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  border: 1px solid rgb(233 230 222 / 0.13);
+  border-radius: 10px;
+  background: #141821;
+}
+
+.presenceGlass::after {
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgb(233 230 222 / 0.035);
+  border-radius: 6px;
+  content: "";
+}
+
+.stageMessage,
+.errorBlock {
+  width: min(100%, 520px);
+  margin: 0;
+  color: #8b887e;
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25rem;
+  text-align: center;
+}
+
+.errorBlock p {
+  margin: 0;
+}
+
+.recoveryButton {
+  min-height: 44px;
+  margin-top: 12px;
+  padding-inline: 16px;
+  border: 1px solid rgb(233 230 222 / 0.18);
+  border-radius: 6px;
+  background: transparent;
+  color: #e9e6de;
+  cursor: pointer;
+  font-family: var(--font-general-sans), sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition:
+    border-color 150ms cubic-bezier(0.2, 0, 0, 1),
+    background-color 150ms cubic-bezier(0.2, 0, 0, 1),
+    transform 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.recoveryButton:hover {
+  border-color: rgb(233 230 222 / 0.34);
+  background: rgb(233 230 222 / 0.04);
+}
+
+.voiceMeter {
+  display: flex;
+  min-height: 28px;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 4px;
+}
+
+.voiceBars {
+  display: flex;
+  height: 16px;
+  align-items: center;
+  gap: 3px;
+}
+
+.voiceMeterBar {
+  display: block;
+  width: 2px;
+  border-radius: 6px;
+  background: #e9e6de;
+  opacity: 0.18;
+  transform: scaleY(0.68);
+  transition:
+    opacity 75ms cubic-bezier(0.2, 0, 0, 1),
+    transform 75ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.voiceMeterBarActive {
+  opacity: 0.92;
+  transform: scaleY(1);
+}
+
+.bottomRail {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  border-top: 1px solid rgb(233 230 222 / 0.1);
+}
+
+.dialogBackdrop {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  display: grid;
+  padding: 16px;
+  background: rgb(12 14 19 / 0.82);
+  place-items: center;
+}
+
+.dialogPanel {
+  width: min(100%, 440px);
+  padding: 24px;
+  border: 1px solid rgb(233 230 222 / 0.14);
+  border-radius: 10px;
+  background: #141821;
+  color: #e9e6de;
+}
+
+.dialogEnter {
+  animation: dialog-enter 250ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.dialogEyebrow {
+  margin: 0;
+  color: #8b887e;
+  font-family: var(--font-general-sans), sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  line-height: 1rem;
+  text-transform: uppercase;
+}
+
+.dialogTitle {
+  margin: 16px 0 0;
+  color: #e9e6de;
+  font-family: var(--font-general-sans), sans-serif;
+  font-size: 1.375rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.75rem;
+}
+
+.dialogCopy {
+  max-width: 48ch;
+  margin: 12px 0 0;
+  color: #8b887e;
+  font-family: var(--font-general-sans), sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.375rem;
+}
+
+.dialogActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 28px;
+}
+
+.dialogSecondaryButton,
+.dialogPrimaryButton {
+  min-height: 44px;
+  padding-inline: 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: var(--font-general-sans), sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition:
+    border-color 150ms cubic-bezier(0.2, 0, 0, 1),
+    background-color 150ms cubic-bezier(0.2, 0, 0, 1),
+    color 150ms cubic-bezier(0.2, 0, 0, 1),
+    transform 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.dialogSecondaryButton {
+  border: 1px solid rgb(233 230 222 / 0.14);
+  background: transparent;
+  color: #8b887e;
+}
+
+.dialogSecondaryButton:hover {
+  border-color: rgb(233 230 222 / 0.28);
+  color: #e9e6de;
+}
+
+.dialogPrimaryButton {
+  border: 1px solid #e9e6de;
+  background: #e9e6de;
+  color: #0c0e13;
+}
+
+.dialogPrimaryButton:hover {
+  background: rgb(233 230 222 / 0.9);
+}
+
+@keyframes room-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes interruption-sharpen {
+  0% {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+
+  12% {
+    opacity: 1;
+    transform: scale(0.94);
+  }
+
+  72% {
+    opacity: 0.76;
+    transform: scale(0.96);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+@keyframes dialog-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (min-width: 640px) {
+  .roomContent {
+    padding-inline: 24px;
+  }
+
+  .dialogPanel {
+    padding: 32px;
+  }
+}
+
+@media (max-height: 660px) {
+  .presenceRoot {
+    width: clamp(136px, 22vw, 196px);
+    height: min(49dvh, 340px);
+  }
+
+  .stage {
+    gap: 12px;
+    padding-block: 4px 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .presenceRoot {
+    width: clamp(152px, 48vw, 208px);
+    height: min(54dvh, 440px);
+  }
+
+  .dialogActions {
+    flex-direction: column-reverse;
+  }
+
+  .dialogSecondaryButton,
+  .dialogPrimaryButton {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .presenceRoot,
+  .interruptionGlowActive,
+  .dialogEnter {
+    animation: none;
+  }
+
+  .presenceGlow,
+  .endButton,
+  .recoveryButton,
+  .voiceMeterBar,
+  .dialogSecondaryButton,
+  .dialogPrimaryButton {
+    transition: none;
+  }
+
+  .interruptionGlowActive {
+    opacity: 0.76;
+    transform: scale(0.96);
+  }
+}

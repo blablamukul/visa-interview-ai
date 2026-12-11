@@ -1,0 +1,72 @@
+"""ORM model registry imported by Alembic and application services."""
+
+from backend.app.models.case_plan import (
+    AIInvocation,
+    CaseConflictExposure,
+    CaseDocument,
+    CaseFieldClaim,
+    CaseFile,
+    CaseFileVersion,
+    DocumentExtractionRun,
+    InterviewPlan,
+    ModelRegistryEntry,
+    Persona,
+    PromptRegistryEntry,
+    QuestionBankEntry,
+)
+from backend.app.models.corpus import (
+    CorpusCurationEvent,
+    CorpusEraMetric,
+    CorpusExtractionRun,
+    CorpusHeuristic,
+    CorpusHeuristicEvidence,
+    CorpusOutcome,
+    CorpusPipelineRun,
+    CorpusPost,
+    CorpusQuestion,
+    CorpusQuestionArchetype,
+    CorpusTip,
+)
+from backend.app.models.ds160 import DS160Form
+from backend.app.models.judgment import Report, RubricRegistryEntry
+from backend.app.models.realtime import (
+    InterviewSession,
+    Organization,
+    SessionEvent,
+    SessionTurn,
+    User,
+)
+
+__all__ = [
+    "AIInvocation",
+    "CaseConflictExposure",
+    "CaseDocument",
+    "CaseFieldClaim",
+    "CaseFile",
+    "CaseFileVersion",
+    "CorpusCurationEvent",
+    "CorpusEraMetric",
+    "CorpusExtractionRun",
+    "CorpusHeuristic",
+    "CorpusHeuristicEvidence",
+    "CorpusOutcome",
+    "CorpusPipelineRun",
+    "CorpusPost",
+    "CorpusQuestion",
+    "CorpusQuestionArchetype",
+    "CorpusTip",
+    "DS160Form",
+    "DocumentExtractionRun",
+    "InterviewPlan",
+    "InterviewSession",
+    "ModelRegistryEntry",
+    "Organization",
+    "Persona",
+    "PromptRegistryEntry",
+    "QuestionBankEntry",
+    "Report",
+    "RubricRegistryEntry",
+    "SessionEvent",
+    "SessionTurn",
+    "User",
+]

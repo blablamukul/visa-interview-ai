@@ -1,0 +1,6268 @@
+[
+  {
+    "id": "F1-SP-001",
+    "visa_type": "F1",
+    "category": "study_plans",
+    "question_text": "Why are you going to the United States?",
+    "intent": "Establish whether study is the applicant's primary and credible purpose.",
+    "trigger_conditions": {
+      "all": [],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "answer_is_generic",
+        "question": "What will {{admission.program}} teach you that you specifically need?"
+      },
+      {
+        "when": "answer_centers_on_employment",
+        "question": "Are you going primarily to study or to work?"
+      }
+    ],
+    "red_flag_mappings": {
+      "academic_or_program_reason_is_generic_or_unsupported": [
+        "academic_purpose_credibility"
+      ],
+      "answers_center_on_long_term_united_states_employment_or_settlement": [
+        "intent_to_return"
+      ]
+    },
+    "difficulty": 1,
+    "archetypes": [
+      "all_applicants"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_us_student_visa_guidance",
+        "educationusa_interview_preparation",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-SP-002",
+    "visa_type": "F1",
+    "category": "study_plans",
+    "question_text": "What exactly will you study in {{admission.program}}?",
+    "intent": "Test the applicant's command of the admitted program rather than its title alone.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "admission.program",
+          "operator": "exists"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "answer_repeats_only_the_program_title",
+        "question": "Name two subjects you expect to study."
+      },
+      {
+        "when": "answer_is_vague",
+        "question": "How does that curriculum differ from your previous degree?"
+      }
+    ],
+    "red_flag_mappings": {
+      "applicant_cannot_explain_program_curriculum_or_research": [
+        "academic_purpose_credibility"
+      ],
+      "applicant_cannot_communicate_key_case_facts_clearly": [
+        "delivery"
+      ]
+    },
+    "difficulty": 2,
+    "archetypes": [
+      "all_applicants"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_us_student_visa_guidance",
+        "educationusa_interview_preparation",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-SP-003",
+    "visa_type": "F1",
+    "category": "study_plans",
+    "question_text": "When does your program begin, and how long is it?",
+    "intent": "Check knowledge of basic admission facts recorded in the case file.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "admission.program_start",
+          "operator": "exists"
+        },
+        {
+          "field": "admission.program_duration",
+          "operator": "exists"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "applicant_is_uncertain",
+        "question": "What do your admission record and I-20 state?"
+      },
+      {
+        "when": "answer_conflicts_with_case_file",
+        "question": "Why is your answer different from the recorded program dates?"
+      }
+    ],
+    "red_flag_mappings": {
+      "answer_conflicts_with_the_versioned_case_file_or_supporting_documents": [
+        "consistency"
+      ],
+      "applicant_cannot_explain_program_curriculum_or_research": [
+        "academic_purpose_credibility"
+      ]
+    },
+    "difficulty": 1,
+    "archetypes": [
+      "all_applicants"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_us_student_visa_guidance",
+        "educationusa_interview_preparation",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-SP-004",
+    "visa_type": "F1",
+    "category": "study_plans",
+    "question_text": "What do you expect to study in your first semester?",
+    "intent": "Distinguish genuine academic preparation from name-level familiarity.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "admission.program",
+          "operator": "exists"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "answer_is_generic",
+        "question": "Which first-semester subject matters most to your goal?"
+      },
+      {
+        "when": "applicant_names_a_course",
+        "question": "What do you expect to learn in that course?"
+      }
+    ],
+    "red_flag_mappings": {
+      "applicant_cannot_explain_program_curriculum_or_research": [
+        "academic_purpose_credibility"
+      ],
+      "academic_or_program_reason_is_generic_or_unsupported": [
+        "academic_purpose_credibility"
+      ]
+    },
+    "difficulty": 2,
+    "archetypes": [
+      "all_applicants"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_us_student_visa_guidance",
+        "educationusa_interview_preparation",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-SP-005",
+    "visa_type": "F1",
+    "category": "study_plans",
+    "question_text": "Which part of {{admission.program}} will you concentrate on?",
+    "intent": "Test whether the applicant has a specific academic direction.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "admission.program",
+          "operator": "exists"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "applicant_has_no_formal_concentration",
+        "question": "Which subject area interests you most?"
+      },
+      {
+        "when": "applicant_names_an_area",
+        "question": "How does that area build on your academic or professional background?"
+      }
+    ],
+    "red_flag_mappings": {
+      "academic_or_program_reason_is_generic_or_unsupported": [
+        "academic_purpose_credibility"
+      ],
+      "program_background_and_career_story_are_not_coherent": [
+        "academic_purpose_credibility"
+      ]
+    },
+    "difficulty": 2,
+    "archetypes": [
+      "masters_applicant",
+      "phd_applicant"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_us_student_visa_guidance",
+        "educationusa_interview_preparation",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-SP-006",
+    "visa_type": "F1",
+    "category": "study_plans",
+    "question_text": "Why is this the right time for you to begin this degree?",
+    "intent": "Connect the timing of study to gaps or professional experience in the case chronology.",
+    "trigger_conditions": {
+      "all": [],
+      "any": [
+        {
+          "field": "academics.gap_years",
+          "operator": "greater_than",
+          "value": 0
+        },
+        {
+          "field": "work.total_experience_months",
+          "operator": "greater_than",
+          "value": 0
+        }
+      ]
+    },
+    "follow_up_chains": [
+      {
+        "when": "gap_is_not_addressed",
+        "question": "What were you doing during {{academics.primary_gap_period}}?"
+      },
+      {
+        "when": "answer_relies_only_on_career_progression",
+        "question": "Why could this degree not wait another year?"
+      }
+    ],
+    "red_flag_mappings": {
+      "program_background_and_career_story_are_not_coherent": [
+        "academic_purpose_credibility"
+      ],
+      "answer_conflicts_with_the_versioned_case_file_or_supporting_documents": [
+        "consistency"
+      ]
+    },
+    "difficulty": 3,
+    "archetypes": [
+      "gap_years",
+      "work_experience"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_us_student_visa_guidance",
+        "educationusa_interview_preparation",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-SP-007",
+    "visa_type": "F1",
+    "category": "study_plans",
+    "question_text": "Why can you not pursue the same objective in India?",
+    "intent": "Test the academic reason for overseas study without accepting prestige alone.",
+    "trigger_conditions": {
+      "all": [],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "answer_relies_only_on_rankings",
+        "question": "What capability, course, or research access is actually different?"
+      },
+      {
+        "when": "answer_dismisses_indian_options",
+        "question": "Which Indian programs did you evaluate?"
+      }
+    ],
+    "red_flag_mappings": {
+      "academic_or_program_reason_is_generic_or_unsupported": [
+        "academic_purpose_credibility"
+      ],
+      "answers_center_on_long_term_united_states_employment_or_settlement": [
+        "intent_to_return"
+      ]
+    },
+    "difficulty": 3,
+    "archetypes": [
+      "all_applicants"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_us_student_visa_guidance",
+        "educationusa_interview_preparation",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-SP-008",
+    "visa_type": "F1",
+    "category": "study_plans",
+    "question_text": "Your earlier degree was in {{academics.latest_degree.major}}. Why are you moving into {{admission.program_field}}?",
+    "intent": "Test whether a change of academic field is coherent and prepared.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "academics.latest_degree.major",
+          "operator": "not_equals_field",
+          "value_field": "admission.program_field"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "answer_is_only_personal_interest",
+        "question": "What preparation have you completed for this change?"
+      },
+      {
+        "when": "answer_names_a_career_goal",
+        "question": "Which role requires this combination of fields?"
+      }
+    ],
+    "red_flag_mappings": {
+      "program_background_and_career_story_are_not_coherent": [
+        "academic_purpose_credibility"
+      ],
+      "academic_weakness_or_preparation_gap_is_unexplained": [
+        "academic_purpose_credibility"
+      ]
+    },
+    "difficulty": 3,
+    "archetypes": [
+      "field_switch"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_us_student_visa_guidance",
+        "educationusa_interview_preparation",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-SP-009",
+    "visa_type": "F1",
+    "category": "study_plans",
+    "question_text": "You already studied {{academics.latest_degree.major}}. What new capability does this graduate degree add?",
+    "intent": "Test whether an advanced degree in the same field has a distinct purpose.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "academics.latest_degree.major",
+          "operator": "equals_field",
+          "value_field": "admission.program_field"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "answer_repeats_undergraduate_content",
+        "question": "Name one advanced area absent from your earlier curriculum."
+      },
+      {
+        "when": "answer_centers_only_on_career_advancement",
+        "question": "Why is work experience alone insufficient?"
+      }
+    ],
+    "red_flag_mappings": {
+      "academic_or_program_reason_is_generic_or_unsupported": [
+        "academic_purpose_credibility"
+      ],
+      "applicant_cannot_explain_program_curriculum_or_research": [
+        "academic_purpose_credibility"
+      ]
+    },
+    "difficulty": 3,
+    "archetypes": [
+      "masters_applicant",
+      "phd_applicant"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_us_student_visa_guidance",
+        "educationusa_interview_preparation",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-SP-010",
+    "visa_type": "F1",
+    "category": "study_plans",
+    "question_text": "Describe the research problem you expect to work on.",
+    "intent": "Test research preparedness for a doctoral program.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "admission.degree_level",
+          "operator": "equals",
+          "value": "phd"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "answer_is_too_broad",
+        "question": "What narrower question would you begin with?"
+      },
+      {
+        "when": "applicant_names_a_topic",
+        "question": "Why does that problem matter in your field?"
+      }
+    ],
+    "red_flag_mappings": {
+      "applicant_cannot_explain_program_curriculum_or_research": [
+        "academic_purpose_credibility"
+      ],
+      "academic_or_program_reason_is_generic_or_unsupported": [
+        "academic_purpose_credibility"
+      ]
+    },
+    "difficulty": 3,
+    "archetypes": [
+      "phd_applicant",
+      "scholarship_funded"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_us_student_visa_guidance",
+        "educationusa_interview_preparation",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-SP-011",
+    "visa_type": "F1",
+    "category": "study_plans",
+    "question_text": "What is the academic structure of your program?",
+    "intent": "Check understanding of coursework, thesis, research, and program duration.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "admission.program",
+          "operator": "exists"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "applicant_is_uncertain",
+        "question": "Is it coursework, thesis, research, or a combination?"
+      },
+      {
+        "when": "applicant_knows_the_structure",
+        "question": "Which requirement will be hardest for you?"
+      }
+    ],
+    "red_flag_mappings": {
+      "applicant_cannot_explain_program_curriculum_or_research": [
+        "academic_purpose_credibility"
+      ],
+      "applicant_cannot_communicate_key_case_facts_clearly": [
+        "delivery"
+      ]
+    },
+    "difficulty": 2,
+    "archetypes": [
+      "all_applicants"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_us_student_visa_guidance",
+        "educationusa_interview_preparation",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-SP-012",
+    "visa_type": "F1",
+    "category": "study_plans",
+    "question_text": "Explain your study plan in two sentences.",
+    "intent": "Test clarity and answer discipline under realistic interview pressure.",
+    "trigger_conditions": {
+      "all": [],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "answer_is_overlong",
+        "question": "What is the single most important academic objective?"
+      },
+      {
+        "when": "answer_sounds_memorized",
+        "question": "How does that objective connect to your own record?"
+      }
+    ],
+    "red_flag_mappings": {
+      "answer_is_overlong_off_topic_or_nonresponsive": [
+        "delivery"
+      ],
+      "answer_sounds_memorized_and_does_not_adapt_to_the_follow_up": [
+        "delivery",
+        "academic_purpose_credibility"
+      ],
+      "academic_or_program_reason_is_generic_or_unsupported": [
+        "academic_purpose_credibility"
+      ]
+    },
+    "difficulty": 4,
+    "archetypes": [
+      "all_applicants"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_us_student_visa_guidance",
+        "educationusa_interview_preparation",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-UC-001",
+    "visa_type": "F1",
+    "category": "university_choice",
+    "question_text": "Why did you choose {{admission.university}}?",
+    "intent": "Test whether the university choice is specific to the applicant's goals.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "admission.university",
+          "operator": "exists"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "answer_relies_on_general_reputation",
+        "question": "Give me one program-specific reason."
+      },
+      {
+        "when": "answer_focuses_only_on_location",
+        "question": "What about the academic offering influenced you?"
+      }
+    ],
+    "red_flag_mappings": {
+      "academic_or_program_reason_is_generic_or_unsupported": [
+        "academic_purpose_credibility"
+      ],
+      "answer_sounds_memorized_and_does_not_adapt_to_the_follow_up": [
+        "delivery",
+        "academic_purpose_credibility"
+      ]
+    },
+    "difficulty": 1,
+    "archetypes": [
+      "all_applicants"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_us_student_visa_guidance",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs",
+        "public_f1_question_compilations"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-UC-002",
+    "visa_type": "F1",
+    "category": "university_choice",
+    "question_text": "You also had offers from {{admission.other_admits_summary}}. Why did you choose {{admission.university}}?",
+    "intent": "Test the applicant's comparative decision among actual admits.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "admission.other_admits_count",
+          "operator": "greater_than",
+          "value": 0
+        },
+        {
+          "field": "admission.other_admits_summary",
+          "operator": "exists"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "answer_relies_only_on_rankings",
+        "question": "What curricular difference mattered?"
+      },
+      {
+        "when": "answer_relies_on_cost",
+        "question": "What did each option cost?"
+      }
+    ],
+    "red_flag_mappings": {
+      "academic_or_program_reason_is_generic_or_unsupported": [
+        "academic_purpose_credibility"
+      ],
+      "applicant_cannot_state_or_reconcile_key_financial_numbers": [
+        "financial_credibility"
+      ],
+      "answer_conflicts_with_the_versioned_case_file_or_supporting_documents": [
+        "consistency"
+      ]
+    },
+    "difficulty": 3,
+    "archetypes": [
+      "multiple_admits"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_us_student_visa_guidance",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs",
+        "public_f1_question_compilations"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-UC-003",
+    "visa_type": "F1",
+    "category": "university_choice",
+    "question_text": "You applied to {{admission.primary_rejection}} and were not admitted. How did that affect this choice?",
+    "intent": "Probe rejection history while requiring an independent reason for the selected university.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "admission.rejections_count",
+          "operator": "greater_than",
+          "value": 0
+        },
+        {
+          "field": "admission.primary_rejection",
+          "operator": "exists"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "answer_becomes_defensive",
+        "question": "What positive reasons support your present choice?"
+      },
+      {
+        "when": "applicant_claims_a_better_fit",
+        "question": "Which specific feature is a better fit?"
+      }
+    ],
+    "red_flag_mappings": {
+      "academic_or_program_reason_is_generic_or_unsupported": [
+        "academic_purpose_credibility"
+      ],
+      "answer_becomes_evasive_or_defensive_when_challenged": [
+        "delivery",
+        "consistency"
+      ],
+      "answer_conflicts_with_the_versioned_case_file_or_supporting_documents": [
+        "consistency"
+      ]
+    },
+    "difficulty": 4,
+    "archetypes": [
+      "multiple_applications",
+      "low_ranked_university"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_us_student_visa_guidance",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs",
+        "public_f1_question_compilations"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-UC-004",
+    "visa_type": "F1",
+    "category": "university_choice",
+    "question_text": "What made this program right for you despite other better-known universities?",
+    "intent": "Test substantive fit when the selected university has a modest ranking tier.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "archetypes.low_ranked_university",
+          "operator": "is_true"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "answer_says_only_that_admission_was_available",
+        "question": "What positive academic reason led you here?"
+      },
+      {
+        "when": "answer_is_generic",
+        "question": "Which program feature matches your goal?"
+      }
+    ],
+    "red_flag_mappings": {
+      "academic_or_program_reason_is_generic_or_unsupported": [
+        "academic_purpose_credibility"
+      ],
+      "program_background_and_career_story_are_not_coherent": [
+        "academic_purpose_credibility"
+      ]
+    },
+    "difficulty": 4,
+    "archetypes": [
+      "low_ranked_university"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_us_student_visa_guidance",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs",
+        "public_f1_question_compilations"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-UC-005",
+    "visa_type": "F1",
+    "category": "university_choice",
+    "question_text": "Which faculty member, laboratory, or academic group interests you at {{admission.university}}?",
+    "intent": "Test program research depth for graduate applicants.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "admission.university",
+          "operator": "exists"
+        }
+      ],
+      "any": [
+        {
+          "field": "admission.degree_level",
+          "operator": "equals",
+          "value": "masters"
+        },
+        {
+          "field": "admission.degree_level",
+          "operator": "equals",
+          "value": "phd"
+        }
+      ]
+    },
+    "follow_up_chains": [
+      {
+        "when": "applicant_names_a_person",
+        "question": "What work of theirs is relevant to you?"
+      },
+      {
+        "when": "applicant_cannot_name_one",
+        "question": "What other academic resource drove your choice?"
+      }
+    ],
+    "red_flag_mappings": {
+      "applicant_cannot_explain_program_curriculum_or_research": [
+        "academic_purpose_credibility"
+      ],
+      "academic_or_program_reason_is_generic_or_unsupported": [
+        "academic_purpose_credibility"
+      ]
+    },
+    "difficulty": 3,
+    "archetypes": [
+      "masters_applicant",
+      "phd_applicant"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_us_student_visa_guidance",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs",
+        "public_f1_question_compilations"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-UC-006",
+    "visa_type": "F1",
+    "category": "university_choice",
+    "question_text": "What do you know about the location of {{admission.university}}?",
+    "intent": "Check practical preparation without rewarding tourism as the purpose of travel.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "admission.university",
+          "operator": "exists"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "answer_is_about_tourism",
+        "question": "How does the location support your studies?"
+      },
+      {
+        "when": "applicant_knows_the_city",
+        "question": "What practical issue have you planned for there?"
+      }
+    ],
+    "red_flag_mappings": {
+      "academic_or_program_reason_is_generic_or_unsupported": [
+        "academic_purpose_credibility"
+      ],
+      "documented_funding_does_not_credibly_cover_program_costs": [
+        "financial_credibility"
+      ]
+    },
+    "difficulty": 2,
+    "archetypes": [
+      "all_applicants"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_us_student_visa_guidance",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs",
+        "public_f1_question_compilations"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-UC-007",
+    "visa_type": "F1",
+    "category": "university_choice",
+    "question_text": "Was cost part of your university decision?",
+    "intent": "Connect university selection to the applicant's financial planning.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "admission.other_admits_count",
+          "operator": "greater_than",
+          "value": 0
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "applicant_says_yes",
+        "question": "What was the cost difference?"
+      },
+      {
+        "when": "applicant_says_no",
+        "question": "Why was cost not decisive for your funding situation?"
+      }
+    ],
+    "red_flag_mappings": {
+      "applicant_cannot_state_or_reconcile_key_financial_numbers": [
+        "financial_credibility"
+      ],
+      "documented_funding_does_not_credibly_cover_program_costs": [
+        "financial_credibility"
+      ],
+      "answer_conflicts_with_the_versioned_case_file_or_supporting_documents": [
+        "consistency"
+      ]
+    },
+    "difficulty": 3,
+    "archetypes": [
+      "multiple_admits"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_us_student_visa_guidance",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs",
+        "public_f1_question_compilations"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-UC-008",
+    "visa_type": "F1",
+    "category": "university_choice",
+    "question_text": "How many universities did you apply to, and why those institutions?",
+    "intent": "Test whether the application strategy was deliberate and internally consistent.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "admission.application_count",
+          "operator": "exists"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "answer_conflicts_with_case_file",
+        "question": "Your case file lists {{admission.application_count}} applications. Explain the difference."
+      },
+      {
+        "when": "list_appears_random",
+        "question": "What common criterion connected those universities?"
+      }
+    ],
+    "red_flag_mappings": {
+      "answer_conflicts_with_the_versioned_case_file_or_supporting_documents": [
+        "consistency"
+      ],
+      "academic_or_program_reason_is_generic_or_unsupported": [
+        "academic_purpose_credibility"
+      ]
+    },
+    "difficulty": 3,
+    "archetypes": [
+      "all_applicants"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_us_student_visa_guidance",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs",
+        "public_f1_question_compilations"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-UC-009",
+    "visa_type": "F1",
+    "category": "university_choice",
+    "question_text": "Why did you not apply to stronger or less expensive alternatives?",
+    "intent": "Challenge the completeness of the selection rationale in a higher-risk choice.",
+    "trigger_conditions": {
+      "all": [],
+      "any": [
+        {
+          "field": "archetypes.low_ranked_university",
+          "operator": "is_true"
+        },
+        {
+          "field": "archetypes.high_first_year_cost",
+          "operator": "is_true"
+        }
+      ]
+    },
+    "follow_up_chains": [
+      {
+        "when": "answer_relies_on_eligibility",
+        "question": "Which alternatives did you actually research?"
+      },
+      {
+        "when": "applicant_did_not_research_alternatives",
+        "question": "How did you decide this program was good value?"
+      }
+    ],
+    "red_flag_mappings": {
+      "academic_or_program_reason_is_generic_or_unsupported": [
+        "academic_purpose_credibility"
+      ],
+      "documented_funding_does_not_credibly_cover_program_costs": [
+        "financial_credibility"
+      ]
+    },
+    "difficulty": 4,
+    "archetypes": [
+      "low_ranked_university",
+      "high_first_year_cost"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_us_student_visa_guidance",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs",
+        "public_f1_question_compilations"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-UC-010",
+    "visa_type": "F1",
+    "category": "university_choice",
+    "question_text": "Who is your expected research adviser, and why is that match important?",
+    "intent": "Test adviser and research fit for a doctoral applicant.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "admission.degree_level",
+          "operator": "equals",
+          "value": "phd"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "no_adviser_is_assigned",
+        "question": "How does the department assign advisers?"
+      },
+      {
+        "when": "applicant_names_an_adviser",
+        "question": "Which research overlap matters most?"
+      }
+    ],
+    "red_flag_mappings": {
+      "applicant_cannot_explain_program_curriculum_or_research": [
+        "academic_purpose_credibility"
+      ],
+      "academic_or_program_reason_is_generic_or_unsupported": [
+        "academic_purpose_credibility"
+      ]
+    },
+    "difficulty": 3,
+    "archetypes": [
+      "phd_applicant",
+      "scholarship_funded"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_us_student_visa_guidance",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs",
+        "public_f1_question_compilations"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-UC-011",
+    "visa_type": "F1",
+    "category": "university_choice",
+    "question_text": "Did university ranking influence your decision?",
+    "intent": "Separate thoughtful quality assessment from superficial prestige claims.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "admission.ranking_tier",
+          "operator": "exists"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "applicant_says_yes",
+        "question": "What mattered besides ranking?"
+      },
+      {
+        "when": "applicant_says_no",
+        "question": "What evidence did you use to assess academic quality?"
+      }
+    ],
+    "red_flag_mappings": {
+      "academic_or_program_reason_is_generic_or_unsupported": [
+        "academic_purpose_credibility"
+      ],
+      "answer_sounds_memorized_and_does_not_adapt_to_the_follow_up": [
+        "delivery",
+        "academic_purpose_credibility"
+      ]
+    },
+    "difficulty": 2,
+    "archetypes": [
+      "all_applicants"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_us_student_visa_guidance",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs",
+        "public_f1_question_compilations"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-UC-012",
+    "visa_type": "F1",
+    "category": "university_choice",
+    "question_text": "What were your three main criteria when selecting a university?",
+    "intent": "Elicit a structured and testable decision framework.",
+    "trigger_conditions": {
+      "all": [],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "answer_is_generic",
+        "question": "Apply those criteria specifically to {{admission.university}}."
+      },
+      {
+        "when": "answer_conflicts_with_an_earlier_reason",
+        "question": "Earlier you emphasized {{session.prior_university_choice_reason}}. Which consideration mattered most?"
+      }
+    ],
+    "red_flag_mappings": {
+      "academic_or_program_reason_is_generic_or_unsupported": [
+        "academic_purpose_credibility"
+      ],
+      "answer_conflicts_with_another_answer_in_the_interview": [
+        "consistency"
+      ]
+    },
+    "difficulty": 3,
+    "archetypes": [
+      "all_applicants"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_us_student_visa_guidance",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs",
+        "public_f1_question_compilations"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-UC-013",
+    "visa_type": "F1",
+    "category": "university_choice",
+    "question_text": "Name one resource at {{admission.university}} that directly supports your goal.",
+    "intent": "Demand one concrete institutional fit rather than a brochure summary.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "admission.university",
+          "operator": "exists"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "applicant_names_a_resource",
+        "question": "How will you use it?"
+      },
+      {
+        "when": "applicant_cannot_name_one",
+        "question": "What research did you do before accepting the offer?"
+      }
+    ],
+    "red_flag_mappings": {
+      "applicant_cannot_explain_program_curriculum_or_research": [
+        "academic_purpose_credibility"
+      ],
+      "academic_or_program_reason_is_generic_or_unsupported": [
+        "academic_purpose_credibility"
+      ]
+    },
+    "difficulty": 3,
+    "archetypes": [
+      "all_applicants"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_us_student_visa_guidance",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs",
+        "public_f1_question_compilations"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-UC-014",
+    "visa_type": "F1",
+    "category": "university_choice",
+    "question_text": "If another university offered the same funding today, would you still choose {{admission.university}}?",
+    "intent": "Separate academic fit from financial convenience.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "admission.university",
+          "operator": "exists"
+        }
+      ],
+      "any": [
+        {
+          "field": "finances.scholarship.amount",
+          "operator": "greater_than",
+          "value": 0
+        },
+        {
+          "field": "admission.other_admits_count",
+          "operator": "greater_than",
+          "value": 0
+        }
+      ]
+    },
+    "follow_up_chains": [
+      {
+        "when": "applicant_says_yes",
+        "question": "What makes this program academically preferable?"
+      },
+      {
+        "when": "applicant_says_no",
+        "question": "Was funding the main reason for your choice?"
+      }
+    ],
+    "red_flag_mappings": {
+      "academic_or_program_reason_is_generic_or_unsupported": [
+        "academic_purpose_credibility"
+      ],
+      "documented_funding_does_not_credibly_cover_program_costs": [
+        "financial_credibility"
+      ],
+      "answer_conflicts_with_another_answer_in_the_interview": [
+        "consistency"
+      ]
+    },
+    "difficulty": 4,
+    "archetypes": [
+      "scholarship_funded",
+      "multiple_admits"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_us_student_visa_guidance",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs",
+        "public_f1_question_compilations"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-AC-001",
+    "visa_type": "F1",
+    "category": "academics",
+    "question_text": "Summarize your academic record.",
+    "intent": "Establish a concise baseline that can be checked against uploaded records.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "academics.degrees",
+          "operator": "exists"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "applicant_omits_a_weak_period",
+        "question": "What happened during {{academics.weak_period}}?"
+      },
+      {
+        "when": "answer_is_overlong",
+        "question": "Give me the degree, institution, and final score only."
+      }
+    ],
+    "red_flag_mappings": {
+      "answer_conflicts_with_the_versioned_case_file_or_supporting_documents": [
+        "consistency"
+      ],
+      "answer_is_overlong_off_topic_or_nonresponsive": [
+        "delivery"
+      ]
+    },
+    "difficulty": 1,
+    "archetypes": [
+      "all_applicants"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_us_student_visa_guidance",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-AC-002",
+    "visa_type": "F1",
+    "category": "academics",
+    "question_text": "You had {{academics.backlogs_count}} backlogs. What caused them?",
+    "intent": "Test ownership and recovery from documented academic weakness.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "academics.backlogs_count",
+          "operator": "greater_than",
+          "value": 0
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "applicant_blames_others",
+        "question": "What did you personally change afterward?"
+      },
+      {
+        "when": "applicant_says_the_issue_is_resolved",
+        "question": "How does your later record demonstrate that?"
+      }
+    ],
+    "red_flag_mappings": {
+      "academic_weakness_or_preparation_gap_is_unexplained": [
+        "academic_purpose_credibility"
+      ],
+      "answer_becomes_evasive_or_defensive_when_challenged": [
+        "delivery",
+        "consistency"
+      ],
+      "answer_conflicts_with_the_versioned_case_file_or_supporting_documents": [
+        "consistency"
+      ]
+    },
+    "difficulty": 3,
+    "archetypes": [
+      "backlogs"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_us_student_visa_guidance",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-AC-003",
+    "visa_type": "F1",
+    "category": "academics",
+    "question_text": "Explain the gap between {{academics.primary_gap_start}} and {{academics.primary_gap_end}}.",
+    "intent": "Verify chronology and productive use of a recorded academic gap.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "academics.gap_years",
+          "operator": "greater_than",
+          "value": 0
+        },
+        {
+          "field": "academics.primary_gap_start",
+          "operator": "exists"
+        },
+        {
+          "field": "academics.primary_gap_end",
+          "operator": "exists"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "answer_is_vague",
+        "question": "What were you doing during that period?"
+      },
+      {
+        "when": "applicant_claims_academic_preparation",
+        "question": "What concrete result came from that preparation?"
+      }
+    ],
+    "red_flag_mappings": {
+      "answer_conflicts_with_the_versioned_case_file_or_supporting_documents": [
+        "consistency"
+      ],
+      "program_background_and_career_story_are_not_coherent": [
+        "academic_purpose_credibility"
+      ],
+      "answer_becomes_evasive_or_defensive_when_challenged": [
+        "delivery",
+        "consistency"
+      ]
+    },
+    "difficulty": 3,
+    "archetypes": [
+      "gap_years"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_us_student_visa_guidance",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-AC-004",
+    "visa_type": "F1",
+    "category": "academics",
+    "question_text": "What was your {{academics.english_test.name}} score?",
+    "intent": "Check command of a documented academic fact.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "academics.english_test.name",
+          "operator": "exists"
+        },
+        {
+          "field": "academics.english_test.score",
+          "operator": "exists"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "answer_conflicts_with_case_file",
+        "question": "Your case file records {{academics.english_test.score}}. Which score is correct?"
+      },
+      {
+        "when": "applicant_states_the_score",
+        "question": "Which section was weakest?"
+      }
+    ],
+    "red_flag_mappings": {
+      "answer_conflicts_with_the_versioned_case_file_or_supporting_documents": [
+        "consistency"
+      ],
+      "applicant_cannot_communicate_key_case_facts_clearly": [
+        "delivery"
+      ]
+    },
+    "difficulty": 1,
+    "archetypes": [
+      "all_applicants"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_us_student_visa_guidance",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-AC-005",
+    "visa_type": "F1",
+    "category": "academics",
+    "question_text": "Your English score is {{academics.english_test.score}}. How will you manage graduate-level coursework?",
+    "intent": "Test preparation where language evidence is comparatively weak.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "archetypes.low_english_score",
+          "operator": "is_true"
+        },
+        {
+          "field": "academics.english_test.score",
+          "operator": "exists"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "answer_is_only_general_confidence",
+        "question": "What have you done since taking the test?"
+      },
+      {
+        "when": "applicant_claims_a_retake",
+        "question": "When did you retake it, and what changed?"
+      }
+    ],
+    "red_flag_mappings": {
+      "academic_weakness_or_preparation_gap_is_unexplained": [
+        "academic_purpose_credibility"
+      ],
+      "applicant_cannot_communicate_key_case_facts_clearly": [
+        "delivery"
+      ],
+      "answer_conflicts_with_the_versioned_case_file_or_supporting_documents": [
+        "consistency"
+      ]
+    },
+    "difficulty": 4,
+    "archetypes": [
+      "low_english_score"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_us_student_visa_guidance",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-AC-006",
+    "visa_type": "F1",
+    "category": "academics",
+    "question_text": "Why did you not submit a stronger GRE or GMAT score?",
+    "intent": "Probe missing or weak standardized evidence where the program made it optional.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "academics.test_optional_program",
+          "operator": "is_true"
+        },
+        {
+          "field": "archetypes.weak_or_missing_gre_gmat",
+          "operator": "is_true"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "answer_relies_only_on_test_optional_status",
+        "question": "What other evidence demonstrates your readiness?"
+      },
+      {
+        "when": "applicant_states_a_score",
+        "question": "How does that score compare with the program's demands?"
+      }
+    ],
+    "red_flag_mappings": {
+      "academic_weakness_or_preparation_gap_is_unexplained": [
+        "academic_purpose_credibility"
+      ],
+      "answer_becomes_evasive_or_defensive_when_challenged": [
+        "delivery",
+        "consistency"
+      ]
+    },
+    "difficulty": 3,
+    "archetypes": [
+      "weak_standardized_tests"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_us_student_visa_guidance",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-AC-007",
+    "visa_type": "F1",
+    "category": "academics",
+    "question_text": "Explain {{academics.anchor_topic}} in simple terms.",
+    "intent": "Test whether the claimed academic background is genuine.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "academics.anchor_topic",
+          "operator": "exists"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "answer_is_a_memorized_definition",
+        "question": "How did you apply it in your own work?"
+      },
+      {
+        "when": "applicant_cannot_explain_the_topic",
+        "question": "How are you prepared for advanced study in this field?"
+      }
+    ],
+    "red_flag_mappings": {
+      "applicant_cannot_explain_program_curriculum_or_research": [
+        "academic_purpose_credibility"
+      ],
+      "answer_sounds_memorized_and_does_not_adapt_to_the_follow_up": [
+        "delivery",
+        "academic_purpose_credibility"
+      ]
+    },
+    "difficulty": 4,
+    "archetypes": [
+      "masters_applicant",
+      "phd_applicant"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_us_student_visa_guidance",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-AC-008",
+    "visa_type": "F1",
+    "category": "academics",
+    "question_text": "Which prerequisite for {{admission.program}} are you strongest in?",
+    "intent": "Connect prior preparation to the admitted program's demands.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "admission.program",
+          "operator": "exists"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "applicant_names_a_subject",
+        "question": "Where is that shown in your transcript or work?"
+      },
+      {
+        "when": "applicant_cannot_name_one",
+        "question": "How will you close the preparation gap?"
+      }
+    ],
+    "red_flag_mappings": {
+      "program_background_and_career_story_are_not_coherent": [
+        "academic_purpose_credibility"
+      ],
+      "applicant_cannot_explain_program_curriculum_or_research": [
+        "academic_purpose_credibility"
+      ],
+      "answer_conflicts_with_the_versioned_case_file_or_supporting_documents": [
+        "consistency"
+      ]
+    },
+    "difficulty": 3,
+    "archetypes": [
+      "all_applicants"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_us_student_visa_guidance",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-AC-009",
+    "visa_type": "F1",
+    "category": "academics",
+    "question_text": "Why did your performance fall during {{academics.weak_period}}?",
+    "intent": "Probe a specific transcript anomaly.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "academics.weak_period",
+          "operator": "exists"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "applicant_gives_a_personal_reason",
+        "question": "What changed after that period?"
+      },
+      {
+        "when": "record_shows_no_recovery",
+        "question": "Why should this program expect a different result?"
+      }
+    ],
+    "red_flag_mappings": {
+      "academic_weakness_or_preparation_gap_is_unexplained": [
+        "academic_purpose_credibility"
+      ],
+      "answer_becomes_evasive_or_defensive_when_challenged": [
+        "delivery",
+        "consistency"
+      ]
+    },
+    "difficulty": 4,
+    "archetypes": [
+      "backlogs",
+      "academic_weakness"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_us_student_visa_guidance",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-AC-010",
+    "visa_type": "F1",
+    "category": "academics",
+    "question_text": "What is the clearest evidence that you improved academically?",
+    "intent": "Seek measurable recovery rather than an unsupported assurance.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "academics.recovery_claimed",
+          "operator": "is_true"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "answer_is_generic",
+        "question": "Give me one score, project, or result."
+      },
+      {
+        "when": "applicant_gives_a_result",
+        "question": "When did that occur?"
+      }
+    ],
+    "red_flag_mappings": {
+      "academic_weakness_or_preparation_gap_is_unexplained": [
+        "academic_purpose_credibility"
+      ],
+      "answer_conflicts_with_the_versioned_case_file_or_supporting_documents": [
+        "consistency"
+      ]
+    },
+    "difficulty": 3,
+    "archetypes": [
+      "backlogs",
+      "low_english_score"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_us_student_visa_guidance",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-AC-011",
+    "visa_type": "F1",
+    "category": "academics",
+    "question_text": "Which academic project best prepared you for {{admission.program}}?",
+    "intent": "Test program-background coherence through the applicant's own work.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "academics.projects_count",
+          "operator": "greater_than",
+          "value": 0
+        },
+        {
+          "field": "admission.program",
+          "operator": "exists"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "applicant_names_a_project",
+        "question": "What was your own contribution?"
+      },
+      {
+        "when": "answer_describes_only_the_team",
+        "question": "What did you personally learn from it?"
+      }
+    ],
+    "red_flag_mappings": {
+      "program_background_and_career_story_are_not_coherent": [
+        "academic_purpose_credibility"
+      ],
+      "applicant_cannot_explain_program_curriculum_or_research": [
+        "academic_purpose_credibility"
+      ],
+      "answer_sounds_memorized_and_does_not_adapt_to_the_follow_up": [
+        "delivery",
+        "academic_purpose_credibility"
+      ]
+    },
+    "difficulty": 3,
+    "archetypes": [
+      "all_applicants"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_us_student_visa_guidance",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-AC-012",
+    "visa_type": "F1",
+    "category": "academics",
+    "question_text": "What was the central finding of your thesis or research project?",
+    "intent": "Test ownership of claimed research experience.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "academics.thesis_or_research",
+          "operator": "exists"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "answer_is_too_technical",
+        "question": "State the finding in one sentence."
+      },
+      {
+        "when": "applicant_cannot_recall_the_finding",
+        "question": "What research work will you do differently in graduate school?"
+      }
+    ],
+    "red_flag_mappings": {
+      "applicant_cannot_explain_program_curriculum_or_research": [
+        "academic_purpose_credibility"
+      ],
+      "answer_is_overlong_off_topic_or_nonresponsive": [
+        "delivery"
+      ],
+      "answer_sounds_memorized_and_does_not_adapt_to_the_follow_up": [
+        "delivery",
+        "academic_purpose_credibility"
+      ]
+    },
+    "difficulty": 4,
+    "archetypes": [
+      "phd_applicant",
+      "research_experience"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_us_student_visa_guidance",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-AC-013",
+    "visa_type": "F1",
+    "category": "academics",
+    "question_text": "What will be academically hardest for you in this program?",
+    "intent": "Test realistic self-awareness and preparation.",
+    "trigger_conditions": {
+      "all": [],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "applicant_claims_nothing_will_be_difficult",
+        "question": "Why do you believe there will be no challenge?"
+      },
+      {
+        "when": "applicant_names_a_gap",
+        "question": "What is your plan to address it?"
+      }
+    ],
+    "red_flag_mappings": {
+      "academic_or_program_reason_is_generic_or_unsupported": [
+        "academic_purpose_credibility"
+      ],
+      "academic_weakness_or_preparation_gap_is_unexplained": [
+        "academic_purpose_credibility"
+      ]
+    },
+    "difficulty": 3,
+    "archetypes": [
+      "all_applicants"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_us_student_visa_guidance",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-AC-014",
+    "visa_type": "F1",
+    "category": "academics",
+    "question_text": "Do your transcript, application, and answers all show the same academic history?",
+    "intent": "Surface a known academic discrepancy and require a direct reconciliation.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "conflicts.academic_claims",
+          "operator": "conflict_exists"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "applicant_says_yes_despite_conflict",
+        "question": "Explain the difference concerning {{conflicts.primary_academic_field}}."
+      },
+      {
+        "when": "applicant_corrects_the_record",
+        "question": "Which record should be treated as accurate?"
+      }
+    ],
+    "red_flag_mappings": {
+      "answer_conflicts_with_the_versioned_case_file_or_supporting_documents": [
+        "consistency"
+      ],
+      "answer_conflicts_with_the_visa_application_or_disclosed_history": [
+        "consistency"
+      ],
+      "answer_becomes_evasive_or_defensive_when_challenged": [
+        "delivery",
+        "consistency"
+      ]
+    },
+    "difficulty": 5,
+    "archetypes": [
+      "academic_conflict"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_us_student_visa_guidance",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-FI-001",
+    "visa_type": "F1",
+    "category": "finances",
+    "question_text": "What is the first-year cost shown on your I-20?",
+    "intent": "Test command of the central documented funding number.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "finances.first_year_cost",
+          "operator": "exists"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "answer_conflicts_with_case_file",
+        "question": "Your case file records {{finances.first_year_cost}}. Explain the difference."
+      },
+      {
+        "when": "applicant_states_the_total",
+        "question": "How much of that amount is tuition?"
+      }
+    ],
+    "red_flag_mappings": {
+      "applicant_cannot_state_or_reconcile_key_financial_numbers": [
+        "financial_credibility"
+      ],
+      "answer_conflicts_with_the_versioned_case_file_or_supporting_documents": [
+        "consistency"
+      ]
+    },
+    "difficulty": 1,
+    "archetypes": [
+      "all_applicants"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_student_funding_guidance",
+        "educationusa_interview_preparation",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-FI-002",
+    "visa_type": "F1",
+    "category": "finances",
+    "question_text": "Break your first-year cost into tuition and living expenses.",
+    "intent": "Check whether the applicant understands how the total funding requirement is composed.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "finances.first_year_cost",
+          "operator": "exists"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "applicant_cannot_break_down_the_total",
+        "question": "How did you calculate the amount you need?"
+      },
+      {
+        "when": "applicant_gives_a_breakdown",
+        "question": "What other mandatory expenses did you include?"
+      }
+    ],
+    "red_flag_mappings": {
+      "applicant_cannot_state_or_reconcile_key_financial_numbers": [
+        "financial_credibility"
+      ],
+      "documented_funding_does_not_credibly_cover_program_costs": [
+        "financial_credibility"
+      ]
+    },
+    "difficulty": 2,
+    "archetypes": [
+      "all_applicants"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_student_funding_guidance",
+        "educationusa_interview_preparation",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-FI-003",
+    "visa_type": "F1",
+    "category": "finances",
+    "question_text": "What do you expect the entire program to cost?",
+    "intent": "Test planning beyond the first year shown on the I-20.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "admission.program_duration",
+          "operator": "exists"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "answer_covers_only_the_first_year",
+        "question": "How will you fund the remaining period?"
+      },
+      {
+        "when": "applicant_gives_a_total",
+        "question": "What assumptions did you use for later years?"
+      }
+    ],
+    "red_flag_mappings": {
+      "applicant_cannot_state_or_reconcile_key_financial_numbers": [
+        "financial_credibility"
+      ],
+      "documented_funding_does_not_credibly_cover_program_costs": [
+        "financial_credibility"
+      ]
+    },
+    "difficulty": 3,
+    "archetypes": [
+      "all_applicants"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_student_funding_guidance",
+        "educationusa_interview_preparation",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-FI-004",
+    "visa_type": "F1",
+    "category": "finances",
+    "question_text": "Explain your funding mix.",
+    "intent": "Require a concise account of every funding source and amount.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "finances.funding_sources",
+          "operator": "exists"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "answer_leaves_a_gap",
+        "question": "Where does the remaining {{finances.funding_gap}} come from?"
+      },
+      {
+        "when": "answer_is_overlong",
+        "question": "Give me each source and amount only."
+      }
+    ],
+    "red_flag_mappings": {
+      "applicant_cannot_state_or_reconcile_key_financial_numbers": [
+        "financial_credibility"
+      ],
+      "documented_funding_does_not_credibly_cover_program_costs": [
+        "financial_credibility"
+      ],
+      "answer_is_overlong_off_topic_or_nonresponsive": [
+        "delivery"
+      ]
+    },
+    "difficulty": 2,
+    "archetypes": [
+      "all_applicants"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_student_funding_guidance",
+        "educationusa_interview_preparation",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-FI-005",
+    "visa_type": "F1",
+    "category": "finances",
+    "question_text": "How much education loan has been sanctioned?",
+    "intent": "Verify the exact loan amount and issuing bank.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "archetypes.loan_funded",
+          "operator": "is_true"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "applicant_states_an_amount",
+        "question": "Which bank issued it, and is it fully sanctioned?"
+      },
+      {
+        "when": "applicant_is_uncertain",
+        "question": "What does the sanction letter state?"
+      }
+    ],
+    "red_flag_mappings": {
+      "applicant_cannot_state_or_reconcile_key_financial_numbers": [
+        "financial_credibility"
+      ],
+      "answer_conflicts_with_the_versioned_case_file_or_supporting_documents": [
+        "consistency"
+      ]
+    },
+    "difficulty": 2,
+    "archetypes": [
+      "loan_funded"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_student_funding_guidance",
+        "educationusa_interview_preparation",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-FI-006",
+    "visa_type": "F1",
+    "category": "finances",
+    "question_text": "State the exact sanctioned loan amount.",
+    "intent": "Exercise an evidence-backed consistency trap when two loan claims conflict.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "conflicts.finances.education_loan.amount",
+          "operator": "conflict_exists"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "applicant_states_document_amount",
+        "question": "Why did you previously enter {{conflicts.finances.education_loan.user_claim}}?"
+      },
+      {
+        "when": "applicant_states_user_entered_amount",
+        "question": "Your sanction letter shows {{conflicts.finances.education_loan.document_claim}}. Which amount is actually sanctioned?"
+      },
+      {
+        "when": "applicant_changes_the_amount_again",
+        "question": "Which document or claim should be corrected?"
+      }
+    ],
+    "red_flag_mappings": {
+      "answer_conflicts_with_the_versioned_case_file_or_supporting_documents": [
+        "consistency"
+      ],
+      "answer_conflicts_with_another_answer_in_the_interview": [
+        "consistency"
+      ],
+      "applicant_cannot_state_or_reconcile_key_financial_numbers": [
+        "financial_credibility"
+      ],
+      "answer_becomes_evasive_or_defensive_when_challenged": [
+        "delivery",
+        "consistency"
+      ]
+    },
+    "difficulty": 5,
+    "archetypes": [
+      "loan_funded",
+      "planted_financial_conflict"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_student_funding_guidance",
+        "educationusa_interview_preparation",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-FI-007",
+    "visa_type": "F1",
+    "category": "finances",
+    "question_text": "How much liquid savings are available today?",
+    "intent": "Separate immediately available money from total family wealth.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "finances.savings.amount",
+          "operator": "greater_than",
+          "value": 0
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "answer_includes_property",
+        "question": "How much is cash or money held in bank accounts?"
+      },
+      {
+        "when": "applicant_states_an_amount",
+        "question": "Whose account holds it?"
+      }
+    ],
+    "red_flag_mappings": {
+      "applicant_cannot_state_or_reconcile_key_financial_numbers": [
+        "financial_credibility"
+      ],
+      "funding_source_ownership_or_provenance_is_unclear": [
+        "financial_credibility",
+        "consistency"
+      ],
+      "answer_conflicts_with_the_versioned_case_file_or_supporting_documents": [
+        "consistency"
+      ]
+    },
+    "difficulty": 3,
+    "archetypes": [
+      "savings_funded"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_student_funding_guidance",
+        "educationusa_interview_preparation",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-FI-008",
+    "visa_type": "F1",
+    "category": "finances",
+    "question_text": "How long have those funds been in the account?",
+    "intent": "Probe the provenance and stability of liquid funds.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "finances.savings.amount",
+          "operator": "greater_than",
+          "value": 0
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "funds_were_deposited_recently",
+        "question": "What was the source of that deposit?"
+      },
+      {
+        "when": "applicant_does_not_know",
+        "question": "Who can document the source?"
+      }
+    ],
+    "red_flag_mappings": {
+      "funding_source_ownership_or_provenance_is_unclear": [
+        "financial_credibility",
+        "consistency"
+      ],
+      "answer_conflicts_with_the_versioned_case_file_or_supporting_documents": [
+        "consistency"
+      ]
+    },
+    "difficulty": 4,
+    "archetypes": [
+      "savings_funded",
+      "high_savings_low_income"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_student_funding_guidance",
+        "educationusa_interview_preparation",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-FI-009",
+    "visa_type": "F1",
+    "category": "finances",
+    "question_text": "What exactly does your scholarship cover?",
+    "intent": "Verify scholarship scope rather than relying on a headline percentage.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "finances.scholarship.amount",
+          "operator": "greater_than",
+          "value": 0
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "answer_gives_only_a_percentage",
+        "question": "State the annual amount."
+      },
+      {
+        "when": "scholarship_covers_tuition_only",
+        "question": "How will you cover living expenses and fees?"
+      }
+    ],
+    "red_flag_mappings": {
+      "applicant_cannot_state_or_reconcile_key_financial_numbers": [
+        "financial_credibility"
+      ],
+      "documented_funding_does_not_credibly_cover_program_costs": [
+        "financial_credibility"
+      ],
+      "answer_conflicts_with_the_versioned_case_file_or_supporting_documents": [
+        "consistency"
+      ]
+    },
+    "difficulty": 2,
+    "archetypes": [
+      "scholarship_funded",
+      "phd_applicant"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_student_funding_guidance",
+        "educationusa_interview_preparation",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-FI-010",
+    "visa_type": "F1",
+    "category": "finances",
+    "question_text": "After your scholarship, how much remains for you to pay?",
+    "intent": "Test the calculation and funding of uncovered costs.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "finances.scholarship.amount",
+          "operator": "greater_than",
+          "value": 0
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "applicant_cannot_calculate_the_remainder",
+        "question": "What are the uncovered tuition and living costs?"
+      },
+      {
+        "when": "applicant_gives_an_amount",
+        "question": "Which source pays that amount?"
+      }
+    ],
+    "red_flag_mappings": {
+      "applicant_cannot_state_or_reconcile_key_financial_numbers": [
+        "financial_credibility"
+      ],
+      "documented_funding_does_not_credibly_cover_program_costs": [
+        "financial_credibility"
+      ]
+    },
+    "difficulty": 3,
+    "archetypes": [
+      "scholarship_funded"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_student_funding_guidance",
+        "educationusa_interview_preparation",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-FI-011",
+    "visa_type": "F1",
+    "category": "finances",
+    "question_text": "Your sponsor's annual income is {{finances.primary_sponsor.annual_income}}, but the available savings are {{finances.savings.amount}}. How were those savings accumulated?",
+    "intent": "Probe high-savings and lower-income cases without presuming wrongdoing.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "archetypes.high_savings_low_income",
+          "operator": "is_true"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "answer_mentions_a_property_sale",
+        "question": "When was it sold, and where is that documented?"
+      },
+      {
+        "when": "answer_mentions_business_income",
+        "question": "Why is that income not reflected in the stated annual amount?"
+      }
+    ],
+    "red_flag_mappings": {
+      "funding_source_ownership_or_provenance_is_unclear": [
+        "financial_credibility",
+        "consistency"
+      ],
+      "answer_conflicts_with_the_versioned_case_file_or_supporting_documents": [
+        "consistency"
+      ],
+      "documented_funding_does_not_credibly_cover_program_costs": [
+        "financial_credibility"
+      ]
+    },
+    "difficulty": 5,
+    "archetypes": [
+      "high_savings_low_income"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_student_funding_guidance",
+        "educationusa_interview_preparation",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-FI-012",
+    "visa_type": "F1",
+    "category": "finances",
+    "question_text": "What happens to your budget if the exchange rate moves against you?",
+    "intent": "Test contingency planning for costs denominated in U.S. dollars.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "finances.family_or_self_funded",
+          "operator": "is_true"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "applicant_has_no_plan",
+        "question": "Which source absorbs the increase?"
+      },
+      {
+        "when": "applicant_mentions_a_loan_buffer",
+        "question": "How much unused loan capacity remains?"
+      }
+    ],
+    "red_flag_mappings": {
+      "documented_funding_does_not_credibly_cover_program_costs": [
+        "financial_credibility"
+      ],
+      "applicant_cannot_state_or_reconcile_key_financial_numbers": [
+        "financial_credibility"
+      ]
+    },
+    "difficulty": 3,
+    "archetypes": [
+      "self_funded",
+      "sponsor_funded",
+      "loan_funded"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_student_funding_guidance",
+        "educationusa_interview_preparation",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-FI-013",
+    "visa_type": "F1",
+    "category": "finances",
+    "question_text": "What is your backup if one funding source becomes unavailable?",
+    "intent": "Test whether the plan remains viable after a funding disruption.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "finances.funding_source_count",
+          "operator": "greater_than_or_equal",
+          "value": 1
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "answer_depends_on_part_time_work",
+        "question": "What committed source exists before any permitted employment begins?"
+      },
+      {
+        "when": "applicant_names_an_alternate_source",
+        "question": "How much is documented from that source?"
+      }
+    ],
+    "red_flag_mappings": {
+      "documented_funding_does_not_credibly_cover_program_costs": [
+        "financial_credibility"
+      ],
+      "funding_plan_depends_on_future_employment_in_the_united_states": [
+        "financial_credibility",
+        "intent_to_return"
+      ],
+      "applicant_cannot_state_or_reconcile_key_financial_numbers": [
+        "financial_credibility"
+      ]
+    },
+    "difficulty": 4,
+    "archetypes": [
+      "all_applicants"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_student_funding_guidance",
+        "educationusa_interview_preparation",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-FI-014",
+    "visa_type": "F1",
+    "category": "finances",
+    "question_text": "Does your financial plan depend on earning money in the United States?",
+    "intent": "Detect funding plans that rely on uncertain future employment.",
+    "trigger_conditions": {
+      "all": [],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "applicant_says_yes",
+        "question": "How will you pay before any permitted employment begins?"
+      },
+      {
+        "when": "applicant_says_no",
+        "question": "Which present source covers the full requirement?"
+      }
+    ],
+    "red_flag_mappings": {
+      "funding_plan_depends_on_future_employment_in_the_united_states": [
+        "financial_credibility",
+        "intent_to_return"
+      ],
+      "answers_center_on_long_term_united_states_employment_or_settlement": [
+        "intent_to_return"
+      ],
+      "documented_funding_does_not_credibly_cover_program_costs": [
+        "financial_credibility"
+      ]
+    },
+    "difficulty": 3,
+    "archetypes": [
+      "all_applicants"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_student_funding_guidance",
+        "educationusa_interview_preparation",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-FI-015",
+    "visa_type": "F1",
+    "category": "finances",
+    "question_text": "Which document proves each major funding source?",
+    "intent": "Link spoken funding claims to evidence in the versioned case file.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "finances.funding_source_count",
+          "operator": "greater_than",
+          "value": 1
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "a_source_has_no_evidence",
+        "question": "Why is that source not documented?"
+      },
+      {
+        "when": "applicant_lists_the_documents",
+        "question": "Which document contains the controlling amount?"
+      }
+    ],
+    "red_flag_mappings": {
+      "funding_source_ownership_or_provenance_is_unclear": [
+        "financial_credibility",
+        "consistency"
+      ],
+      "answer_conflicts_with_the_versioned_case_file_or_supporting_documents": [
+        "consistency"
+      ]
+    },
+    "difficulty": 4,
+    "archetypes": [
+      "multiple_funding_sources"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_student_funding_guidance",
+        "educationusa_interview_preparation",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-FI-016",
+    "visa_type": "F1",
+    "category": "finances",
+    "question_text": "If tuition increases by ten percent, how will you pay the difference?",
+    "intent": "Pressure-test whether the funding plan contains a reasonable reserve.",
+    "trigger_conditions": {
+      "all": [],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "applicant_has_no_buffer",
+        "question": "Why is your current plan sufficient without a reserve?"
+      },
+      {
+        "when": "applicant_names_a_buffer",
+        "question": "State the available reserve amount."
+      }
+    ],
+    "red_flag_mappings": {
+      "documented_funding_does_not_credibly_cover_program_costs": [
+        "financial_credibility"
+      ],
+      "applicant_cannot_state_or_reconcile_key_financial_numbers": [
+        "financial_credibility"
+      ]
+    },
+    "difficulty": 4,
+    "archetypes": [
+      "all_applicants"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_student_funding_guidance",
+        "educationusa_interview_preparation",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-SO-001",
+    "visa_type": "F1",
+    "category": "sponsor",
+    "question_text": "Who is paying for your education?",
+    "intent": "Establish sponsor identity, relationship, and financial role.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "finances.sponsor_funded",
+          "operator": "is_true"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "answer_names_multiple_people",
+        "question": "State each person and the amount they will provide."
+      },
+      {
+        "when": "answer_conflicts_with_case_file",
+        "question": "Your case file identifies {{finances.primary_sponsor.relationship}} as the primary sponsor. Explain the difference."
+      }
+    ],
+    "red_flag_mappings": {
+      "applicant_cannot_state_or_reconcile_key_financial_numbers": [
+        "financial_credibility"
+      ],
+      "answer_conflicts_with_the_versioned_case_file_or_supporting_documents": [
+        "consistency"
+      ]
+    },
+    "difficulty": 1,
+    "archetypes": [
+      "sponsor_funded"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_student_funding_guidance",
+        "public_f1_interview_debriefs",
+        "public_f1_question_compilations"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-SO-002",
+    "visa_type": "F1",
+    "category": "sponsor",
+    "question_text": "Why is your uncle sponsoring you instead of your parents?",
+    "intent": "Test the credibility and history of uncle sponsorship.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "finances.primary_sponsor.relationship",
+          "operator": "equals",
+          "value": "uncle"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "applicant_says_parents_cannot_pay",
+        "question": "What can your parents contribute?"
+      },
+      {
+        "when": "applicant_describes_a_close_relationship",
+        "question": "How long has your uncle supported your education?"
+      }
+    ],
+    "red_flag_mappings": {
+      "funding_source_ownership_or_provenance_is_unclear": [
+        "financial_credibility",
+        "consistency"
+      ],
+      "documented_funding_does_not_credibly_cover_program_costs": [
+        "financial_credibility"
+      ],
+      "answer_conflicts_with_the_versioned_case_file_or_supporting_documents": [
+        "consistency"
+      ]
+    },
+    "difficulty": 4,
+    "archetypes": [
+      "relative_sponsor"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_student_funding_guidance",
+        "public_f1_interview_debriefs",
+        "public_f1_question_compilations"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-SO-003",
+    "visa_type": "F1",
+    "category": "sponsor",
+    "question_text": "What does your sponsor do, and what is the annual income?",
+    "intent": "Verify sponsor capacity and the applicant's knowledge of it.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "finances.sponsor_funded",
+          "operator": "is_true"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "applicant_cannot_state_the_income",
+        "question": "How did you assess whether the sponsor could afford this?"
+      },
+      {
+        "when": "applicant_states_the_income",
+        "question": "How much remains after household obligations?"
+      }
+    ],
+    "red_flag_mappings": {
+      "applicant_cannot_state_or_reconcile_key_financial_numbers": [
+        "financial_credibility"
+      ],
+      "documented_funding_does_not_credibly_cover_program_costs": [
+        "financial_credibility"
+      ],
+      "answer_conflicts_with_the_versioned_case_file_or_supporting_documents": [
+        "consistency"
+      ]
+    },
+    "difficulty": 2,
+    "archetypes": [
+      "sponsor_funded"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_student_funding_guidance",
+        "public_f1_interview_debriefs",
+        "public_f1_question_compilations"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-SO-004",
+    "visa_type": "F1",
+    "category": "sponsor",
+    "question_text": "How many people depend financially on your sponsor?",
+    "intent": "Assess competing obligations against the promised support.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "finances.sponsor_funded",
+          "operator": "is_true"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "sponsor_has_many_dependents",
+        "question": "How can the sponsor still provide {{finances.primary_sponsor.committed_amount}}?"
+      },
+      {
+        "when": "applicant_does_not_know",
+        "question": "Why do you not know the sponsor's major obligations?"
+      }
+    ],
+    "red_flag_mappings": {
+      "documented_funding_does_not_credibly_cover_program_costs": [
+        "financial_credibility"
+      ],
+      "applicant_cannot_state_or_reconcile_key_financial_numbers": [
+        "financial_credibility"
+      ]
+    },
+    "difficulty": 3,
+    "archetypes": [
+      "sponsor_funded"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_student_funding_guidance",
+        "public_f1_interview_debriefs",
+        "public_f1_question_compilations"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-SO-005",
+    "visa_type": "F1",
+    "category": "sponsor",
+    "question_text": "How much has your sponsor committed for each year?",
+    "intent": "Distinguish a documented annual commitment from a vague promise.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "finances.sponsor_funded",
+          "operator": "is_true"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "answer_gives_only_a_total",
+        "question": "State the first-year amount."
+      },
+      {
+        "when": "commitment_is_only_verbal",
+        "question": "What document records the commitment?"
+      }
+    ],
+    "red_flag_mappings": {
+      "applicant_cannot_state_or_reconcile_key_financial_numbers": [
+        "financial_credibility"
+      ],
+      "funding_source_ownership_or_provenance_is_unclear": [
+        "financial_credibility",
+        "consistency"
+      ],
+      "answer_conflicts_with_the_versioned_case_file_or_supporting_documents": [
+        "consistency"
+      ]
+    },
+    "difficulty": 3,
+    "archetypes": [
+      "sponsor_funded"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_student_funding_guidance",
+        "public_f1_interview_debriefs",
+        "public_f1_question_compilations"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-SO-006",
+    "visa_type": "F1",
+    "category": "sponsor",
+    "question_text": "What role does your co-signer have in the education loan?",
+    "intent": "Test understanding of the applicant's loan arrangement.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "finances.education_loan.cosigner",
+          "operator": "exists"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "applicant_is_uncertain",
+        "question": "Whose income and assets supported the approval?"
+      },
+      {
+        "when": "applicant_explains_the_role",
+        "question": "Who is expected to repay the loan?"
+      }
+    ],
+    "red_flag_mappings": {
+      "applicant_cannot_state_or_reconcile_key_financial_numbers": [
+        "financial_credibility"
+      ],
+      "documented_funding_does_not_credibly_cover_program_costs": [
+        "financial_credibility"
+      ],
+      "answer_conflicts_with_the_versioned_case_file_or_supporting_documents": [
+        "consistency"
+      ]
+    },
+    "difficulty": 3,
+    "archetypes": [
+      "loan_funded"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_student_funding_guidance",
+        "public_f1_interview_debriefs",
+        "public_f1_question_compilations"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-SO-007",
+    "visa_type": "F1",
+    "category": "sponsor",
+    "question_text": "Your sponsor earns about {{finances.primary_sponsor.annual_income}}. How can that income support this commitment?",
+    "intent": "Pressure-test sponsor affordability when income is modest relative to costs.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "archetypes.sponsor_capacity_risk",
+          "operator": "is_true"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "answer_relies_on_savings",
+        "question": "How much of those savings is available for you?"
+      },
+      {
+        "when": "answer_relies_on_the_loan",
+        "question": "Which costs remain outside the loan?"
+      }
+    ],
+    "red_flag_mappings": {
+      "documented_funding_does_not_credibly_cover_program_costs": [
+        "financial_credibility"
+      ],
+      "applicant_cannot_state_or_reconcile_key_financial_numbers": [
+        "financial_credibility"
+      ],
+      "funding_source_ownership_or_provenance_is_unclear": [
+        "financial_credibility",
+        "consistency"
+      ]
+    },
+    "difficulty": 5,
+    "archetypes": [
+      "sponsor_capacity_risk",
+      "loan_funded",
+      "relative_sponsor"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_student_funding_guidance",
+        "public_f1_interview_debriefs",
+        "public_f1_question_compilations"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-SO-008",
+    "visa_type": "F1",
+    "category": "sponsor",
+    "question_text": "You listed several funding sources. Who is responsible for which expense?",
+    "intent": "Detect double-counting or an incoherent division of funding responsibility.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "finances.funding_source_count",
+          "operator": "greater_than",
+          "value": 2
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "sources_appear_to_overlap",
+        "question": "Is the same money being counted twice?"
+      },
+      {
+        "when": "applicant_gives_a_clear_split",
+        "question": "Which source pays tuition first?"
+      }
+    ],
+    "red_flag_mappings": {
+      "applicant_cannot_state_or_reconcile_key_financial_numbers": [
+        "financial_credibility"
+      ],
+      "answer_conflicts_with_another_answer_in_the_interview": [
+        "consistency"
+      ],
+      "answer_conflicts_with_the_versioned_case_file_or_supporting_documents": [
+        "consistency"
+      ]
+    },
+    "difficulty": 4,
+    "archetypes": [
+      "multiple_funding_sources"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_student_funding_guidance",
+        "public_f1_interview_debriefs",
+        "public_f1_question_compilations"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-SO-009",
+    "visa_type": "F1",
+    "category": "sponsor",
+    "question_text": "Does your relative in the United States contribute to your education?",
+    "intent": "Clarify whether a U.S.-based relative is part of the funding plan.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "ties.family_in_us",
+          "operator": "is_true"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "applicant_says_yes",
+        "question": "How much is being contributed, and where is it documented?"
+      },
+      {
+        "when": "applicant_says_no",
+        "question": "Why was that relative mentioned in your funding discussion?"
+      }
+    ],
+    "red_flag_mappings": {
+      "funding_source_ownership_or_provenance_is_unclear": [
+        "financial_credibility",
+        "consistency"
+      ],
+      "answers_center_on_long_term_united_states_employment_or_settlement": [
+        "intent_to_return"
+      ],
+      "answer_conflicts_with_the_versioned_case_file_or_supporting_documents": [
+        "consistency"
+      ]
+    },
+    "difficulty": 4,
+    "archetypes": [
+      "family_in_us"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_student_funding_guidance",
+        "public_f1_interview_debriefs",
+        "public_f1_question_compilations"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-SO-010",
+    "visa_type": "F1",
+    "category": "sponsor",
+    "question_text": "How are you related to {{finances.primary_sponsor.name}}, and how can you document that relationship?",
+    "intent": "Verify a non-parent sponsor relationship and its credibility.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "archetypes.relative_sponsor",
+          "operator": "is_true"
+        },
+        {
+          "field": "finances.primary_sponsor.name",
+          "operator": "exists"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "relationship_is_described_vaguely",
+        "question": "Who are the common family members?"
+      },
+      {
+        "when": "relationship_cannot_be_documented",
+        "question": "Why is this person making such a large commitment?"
+      }
+    ],
+    "red_flag_mappings": {
+      "funding_source_ownership_or_provenance_is_unclear": [
+        "financial_credibility",
+        "consistency"
+      ],
+      "answer_conflicts_with_the_versioned_case_file_or_supporting_documents": [
+        "consistency"
+      ]
+    },
+    "difficulty": 4,
+    "archetypes": [
+      "relative_sponsor"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_student_funding_guidance",
+        "public_f1_interview_debriefs",
+        "public_f1_question_compilations"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-SO-011",
+    "visa_type": "F1",
+    "category": "sponsor",
+    "question_text": "Was any sponsor money deposited recently?",
+    "intent": "Surface the source of a documented recent large deposit.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "finances.recent_large_deposit",
+          "operator": "is_true"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "applicant_says_yes",
+        "question": "What was the source and date?"
+      },
+      {
+        "when": "applicant_denies_the_deposit",
+        "question": "Your bank evidence records {{finances.recent_deposit.amount}} on {{finances.recent_deposit.date}}. Explain it."
+      }
+    ],
+    "red_flag_mappings": {
+      "funding_source_ownership_or_provenance_is_unclear": [
+        "financial_credibility",
+        "consistency"
+      ],
+      "answer_conflicts_with_the_versioned_case_file_or_supporting_documents": [
+        "consistency"
+      ],
+      "answer_becomes_evasive_or_defensive_when_challenged": [
+        "delivery",
+        "consistency"
+      ]
+    },
+    "difficulty": 5,
+    "archetypes": [
+      "high_savings_low_income",
+      "recent_large_deposit"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_student_funding_guidance",
+        "public_f1_interview_debriefs",
+        "public_f1_question_compilations"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-SO-012",
+    "visa_type": "F1",
+    "category": "sponsor",
+    "question_text": "If your sponsor withdraws support, what committed funding remains?",
+    "intent": "Test whether the plan depends on one revocable promise.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "finances.sponsor_funded",
+          "operator": "is_true"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "no_other_funding_remains",
+        "question": "Why is that sufficient financial preparation?"
+      },
+      {
+        "when": "applicant_names_an_alternate_source",
+        "question": "State the documented amount from that source."
+      }
+    ],
+    "red_flag_mappings": {
+      "documented_funding_does_not_credibly_cover_program_costs": [
+        "financial_credibility"
+      ],
+      "funding_source_ownership_or_provenance_is_unclear": [
+        "financial_credibility",
+        "consistency"
+      ]
+    },
+    "difficulty": 4,
+    "archetypes": [
+      "sponsor_funded",
+      "relative_sponsor"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_student_funding_guidance",
+        "public_f1_interview_debriefs",
+        "public_f1_question_compilations"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-PS-001",
+    "visa_type": "F1",
+    "category": "post_study_intent",
+    "question_text": "What will you do after graduation?",
+    "intent": "Establish the applicant's post-study plan and intended location.",
+    "trigger_conditions": {
+      "all": [],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "answer_is_vague",
+        "question": "What role and country are you targeting?"
+      },
+      {
+        "when": "answer_focuses_only_on_the_united_states",
+        "question": "What is your plan after any authorized practical training ends?"
+      }
+    ],
+    "red_flag_mappings": {
+      "post_study_or_return_plan_is_vague_or_unsupported": [
+        "intent_to_return"
+      ],
+      "answers_center_on_long_term_united_states_employment_or_settlement": [
+        "intent_to_return"
+      ]
+    },
+    "difficulty": 1,
+    "archetypes": [
+      "all_applicants"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_nonimmigrant_intent_guidance",
+        "educationusa_interview_preparation",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-PS-002",
+    "visa_type": "F1",
+    "category": "post_study_intent",
+    "question_text": "Which roles and employers in India fit this degree?",
+    "intent": "Demand a concrete home-country career path.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "ties.post_study_plan",
+          "operator": "exists"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "answer_lists_only_famous_companies",
+        "question": "Name one specific role and explain why you would qualify."
+      },
+      {
+        "when": "applicant_cannot_name_an_employer",
+        "question": "What research supports your return plan?"
+      }
+    ],
+    "red_flag_mappings": {
+      "post_study_or_return_plan_is_vague_or_unsupported": [
+        "intent_to_return"
+      ],
+      "program_background_and_career_story_are_not_coherent": [
+        "academic_purpose_credibility"
+      ]
+    },
+    "difficulty": 3,
+    "archetypes": [
+      "all_applicants"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_nonimmigrant_intent_guidance",
+        "educationusa_interview_preparation",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-PS-003",
+    "visa_type": "F1",
+    "category": "post_study_intent",
+    "question_text": "Do you plan to use practical training after the degree?",
+    "intent": "Test whether temporary training is connected coherently to the longer-term return plan.",
+    "trigger_conditions": {
+      "all": [],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "applicant_says_yes",
+        "question": "How would that training support your longer-term plan in India?"
+      },
+      {
+        "when": "employment_is_presented_as_the_main_goal",
+        "question": "Is employment, rather than study, your primary objective?"
+      }
+    ],
+    "red_flag_mappings": {
+      "answers_center_on_long_term_united_states_employment_or_settlement": [
+        "intent_to_return"
+      ],
+      "funding_plan_depends_on_future_employment_in_the_united_states": [
+        "financial_credibility",
+        "intent_to_return"
+      ],
+      "program_background_and_career_story_are_not_coherent": [
+        "academic_purpose_credibility"
+      ]
+    },
+    "difficulty": 4,
+    "archetypes": [
+      "all_applicants"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_nonimmigrant_intent_guidance",
+        "educationusa_interview_preparation",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-PS-004",
+    "visa_type": "F1",
+    "category": "post_study_intent",
+    "question_text": "Why will you return to India after this program?",
+    "intent": "Test the applicant's own return rationale rather than a rehearsed list.",
+    "trigger_conditions": {
+      "all": [],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "answer_mentions_only_family",
+        "question": "What professional reason supports your return?"
+      },
+      {
+        "when": "answer_mentions_only_a_career",
+        "question": "What personal or economic commitments reinforce that plan?"
+      }
+    ],
+    "red_flag_mappings": {
+      "post_study_or_return_plan_is_vague_or_unsupported": [
+        "intent_to_return"
+      ],
+      "answer_sounds_memorized_and_does_not_adapt_to_the_follow_up": [
+        "delivery",
+        "academic_purpose_credibility"
+      ]
+    },
+    "difficulty": 3,
+    "archetypes": [
+      "all_applicants"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_nonimmigrant_intent_guidance",
+        "educationusa_interview_preparation",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-PS-005",
+    "visa_type": "F1",
+    "category": "post_study_intent",
+    "question_text": "What salary do you realistically expect in India after graduating?",
+    "intent": "Pressure-test the economic realism of the stated career and repayment plan.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "ties.target_roles",
+          "operator": "exists"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "salary_estimate_is_implausibly_high",
+        "question": "What evidence supports that figure?"
+      },
+      {
+        "when": "applicant_cannot_estimate",
+        "question": "How did you evaluate the return on this degree?"
+      }
+    ],
+    "red_flag_mappings": {
+      "post_study_or_return_plan_is_vague_or_unsupported": [
+        "intent_to_return"
+      ],
+      "documented_funding_does_not_credibly_cover_program_costs": [
+        "financial_credibility"
+      ],
+      "program_background_and_career_story_are_not_coherent": [
+        "academic_purpose_credibility"
+      ]
+    },
+    "difficulty": 4,
+    "archetypes": [
+      "loan_funded",
+      "relative_sponsor"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_nonimmigrant_intent_guidance",
+        "educationusa_interview_preparation",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-PS-006",
+    "visa_type": "F1",
+    "category": "post_study_intent",
+    "question_text": "What is your long-term career objective?",
+    "intent": "Connect the proposed study to a durable and specific career narrative.",
+    "trigger_conditions": {
+      "all": [],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "answer_is_only_to_be_successful",
+        "question": "What position or responsibility do you mean?"
+      },
+      {
+        "when": "goal_is_unrelated_to_the_program",
+        "question": "How does {{admission.program}} lead to that objective?"
+      }
+    ],
+    "red_flag_mappings": {
+      "post_study_or_return_plan_is_vague_or_unsupported": [
+        "intent_to_return"
+      ],
+      "program_background_and_career_story_are_not_coherent": [
+        "academic_purpose_credibility"
+      ]
+    },
+    "difficulty": 2,
+    "archetypes": [
+      "all_applicants"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_nonimmigrant_intent_guidance",
+        "educationusa_interview_preparation",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-PS-007",
+    "visa_type": "F1",
+    "category": "post_study_intent",
+    "question_text": "Where do you expect to continue your research after the PhD?",
+    "intent": "Probe a doctoral applicant's geographic and professional plan.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "admission.degree_level",
+          "operator": "equals",
+          "value": "phd"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "answer_mentions_only_united_states_options",
+        "question": "What opportunities have you considered in India?"
+      },
+      {
+        "when": "applicant_has_an_india_plan",
+        "question": "Which institutions or research groups are relevant?"
+      }
+    ],
+    "red_flag_mappings": {
+      "answers_center_on_long_term_united_states_employment_or_settlement": [
+        "intent_to_return"
+      ],
+      "post_study_or_return_plan_is_vague_or_unsupported": [
+        "intent_to_return"
+      ],
+      "applicant_cannot_explain_program_curriculum_or_research": [
+        "academic_purpose_credibility"
+      ]
+    },
+    "difficulty": 4,
+    "archetypes": [
+      "phd_applicant",
+      "scholarship_funded"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_nonimmigrant_intent_guidance",
+        "educationusa_interview_preparation",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-PS-008",
+    "visa_type": "F1",
+    "category": "post_study_intent",
+    "question_text": "Will you join or expand a family business after returning?",
+    "intent": "Test a claimed business-based return path.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "ties.family_business",
+          "operator": "is_true"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "applicant_says_yes",
+        "question": "What role will you take and when?"
+      },
+      {
+        "when": "applicant_is_uncertain",
+        "question": "Why is the business listed as a tie?"
+      }
+    ],
+    "red_flag_mappings": {
+      "post_study_or_return_plan_is_vague_or_unsupported": [
+        "intent_to_return"
+      ],
+      "answer_conflicts_with_the_versioned_case_file_or_supporting_documents": [
+        "consistency"
+      ]
+    },
+    "difficulty": 3,
+    "archetypes": [
+      "family_business"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_nonimmigrant_intent_guidance",
+        "educationusa_interview_preparation",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-PS-009",
+    "visa_type": "F1",
+    "category": "post_study_intent",
+    "question_text": "How will you repay your education loan?",
+    "intent": "Connect loan repayment to a credible career plan rather than assumed U.S. earnings.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "archetypes.loan_funded",
+          "operator": "is_true"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "answer_depends_only_on_a_united_states_salary",
+        "question": "What is the repayment plan if you return immediately?"
+      },
+      {
+        "when": "answer_depends_on_family_repayment",
+        "question": "Which family income supports that amount?"
+      }
+    ],
+    "red_flag_mappings": {
+      "funding_plan_depends_on_future_employment_in_the_united_states": [
+        "financial_credibility",
+        "intent_to_return"
+      ],
+      "documented_funding_does_not_credibly_cover_program_costs": [
+        "financial_credibility"
+      ],
+      "answers_center_on_long_term_united_states_employment_or_settlement": [
+        "intent_to_return"
+      ]
+    },
+    "difficulty": 4,
+    "archetypes": [
+      "loan_funded"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_nonimmigrant_intent_guidance",
+        "educationusa_interview_preparation",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-PS-010",
+    "visa_type": "F1",
+    "category": "post_study_intent",
+    "question_text": "Your close relative is already in the United States. Why would you return instead of staying near that person?",
+    "intent": "Probe U.S. family ties against the stated return plan.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "ties.family_in_us",
+          "operator": "is_true"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "answer_mentions_only_family_in_india",
+        "question": "What professional commitment is based in India?"
+      },
+      {
+        "when": "answer_mentions_a_united_states_opportunity",
+        "question": "What happens when that temporary opportunity ends?"
+      }
+    ],
+    "red_flag_mappings": {
+      "answers_center_on_long_term_united_states_employment_or_settlement": [
+        "intent_to_return"
+      ],
+      "post_study_or_return_plan_is_vague_or_unsupported": [
+        "intent_to_return"
+      ],
+      "answer_becomes_evasive_or_defensive_when_challenged": [
+        "delivery",
+        "consistency"
+      ]
+    },
+    "difficulty": 5,
+    "archetypes": [
+      "family_in_us"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_nonimmigrant_intent_guidance",
+        "educationusa_interview_preparation",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-PS-011",
+    "visa_type": "F1",
+    "category": "post_study_intent",
+    "question_text": "What will you do if you do not receive your preferred job after graduation?",
+    "intent": "Test whether the return plan survives ordinary career uncertainty.",
+    "trigger_conditions": {
+      "all": [],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "applicant_would_remain_until_finding_a_job",
+        "question": "How long do you expect to remain after the program?"
+      },
+      {
+        "when": "applicant_would_return",
+        "question": "Which alternatives exist in India?"
+      }
+    ],
+    "red_flag_mappings": {
+      "answers_center_on_long_term_united_states_employment_or_settlement": [
+        "intent_to_return"
+      ],
+      "post_study_or_return_plan_is_vague_or_unsupported": [
+        "intent_to_return"
+      ]
+    },
+    "difficulty": 4,
+    "archetypes": [
+      "all_applicants"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_nonimmigrant_intent_guidance",
+        "educationusa_interview_preparation",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-PS-012",
+    "visa_type": "F1",
+    "category": "post_study_intent",
+    "question_text": "Which skill from this degree is specifically valuable in India?",
+    "intent": "Connect program content to a concrete home-country need.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "admission.program",
+          "operator": "exists"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "answer_names_only_a_generic_skill",
+        "question": "Give one concrete use in your target role."
+      },
+      {
+        "when": "applicant_cannot_name_a_skill",
+        "question": "Why is this program necessary for your stated plan?"
+      }
+    ],
+    "red_flag_mappings": {
+      "program_background_and_career_story_are_not_coherent": [
+        "academic_purpose_credibility"
+      ],
+      "post_study_or_return_plan_is_vague_or_unsupported": [
+        "intent_to_return"
+      ],
+      "academic_or_program_reason_is_generic_or_unsupported": [
+        "academic_purpose_credibility"
+      ]
+    },
+    "difficulty": 3,
+    "archetypes": [
+      "all_applicants"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_nonimmigrant_intent_guidance",
+        "educationusa_interview_preparation",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-PS-013",
+    "visa_type": "F1",
+    "category": "post_study_intent",
+    "question_text": "If a U.S. employer offers you a permanent role, what would you do?",
+    "intent": "Pressure-test temporary intent without rewarding an implausibly rehearsed promise.",
+    "trigger_conditions": {
+      "all": [],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "applicant_would_immediately_accept",
+        "question": "How does that fit the return plan you just described?"
+      },
+      {
+        "when": "applicant_gives_an_absolute_memorized_denial",
+        "question": "What makes your India plan more compelling?"
+      }
+    ],
+    "red_flag_mappings": {
+      "answers_center_on_long_term_united_states_employment_or_settlement": [
+        "intent_to_return"
+      ],
+      "answer_conflicts_with_another_answer_in_the_interview": [
+        "consistency"
+      ],
+      "answer_sounds_memorized_and_does_not_adapt_to_the_follow_up": [
+        "delivery",
+        "academic_purpose_credibility"
+      ]
+    },
+    "difficulty": 5,
+    "archetypes": [
+      "all_applicants"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_nonimmigrant_intent_guidance",
+        "educationusa_interview_preparation",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-PS-014",
+    "visa_type": "F1",
+    "category": "post_study_intent",
+    "question_text": "Where do you expect to be five years after graduation?",
+    "intent": "Test geographic and professional specificity over a realistic horizon.",
+    "trigger_conditions": {
+      "all": [],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "answer_has_no_location",
+        "question": "In which country and role?"
+      },
+      {
+        "when": "answer_conflicts_with_the_earlier_plan",
+        "question": "Earlier you described {{ties.post_study_plan_summary}}. Which plan is accurate?"
+      }
+    ],
+    "red_flag_mappings": {
+      "post_study_or_return_plan_is_vague_or_unsupported": [
+        "intent_to_return"
+      ],
+      "answer_conflicts_with_another_answer_in_the_interview": [
+        "consistency"
+      ]
+    },
+    "difficulty": 4,
+    "archetypes": [
+      "all_applicants"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_nonimmigrant_intent_guidance",
+        "educationusa_interview_preparation",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-TI-001",
+    "visa_type": "F1",
+    "category": "ties",
+    "question_text": "Who in your immediate family lives in India?",
+    "intent": "Establish the applicant's family context accurately.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "ties.family_in_india",
+          "operator": "exists"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "applicant_omits_a_recorded_family_member",
+        "question": "Your case file lists {{ties.omitted_india_family_member}}. Where does that person live?"
+      },
+      {
+        "when": "applicant_lists_family_members",
+        "question": "What commitments do you have toward them?"
+      }
+    ],
+    "red_flag_mappings": {
+      "answer_conflicts_with_the_versioned_case_file_or_supporting_documents": [
+        "consistency"
+      ],
+      "post_study_or_return_plan_is_vague_or_unsupported": [
+        "intent_to_return"
+      ]
+    },
+    "difficulty": 1,
+    "archetypes": [
+      "all_applicants"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_nonimmigrant_intent_guidance",
+        "educationusa_interview_preparation",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-TI-002",
+    "visa_type": "F1",
+    "category": "ties",
+    "question_text": "Which relatives do you have in the United States?",
+    "intent": "Verify family disclosure and understand the weight of U.S. ties.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "ties.family_in_us",
+          "operator": "is_true"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "applicant_omits_a_recorded_relative",
+        "question": "Your application lists {{ties.primary_us_relative.relationship}}. Why did you omit that person?"
+      },
+      {
+        "when": "applicant_lists_the_relative",
+        "question": "What is that person's current status?"
+      }
+    ],
+    "red_flag_mappings": {
+      "answer_conflicts_with_the_visa_application_or_disclosed_history": [
+        "consistency"
+      ],
+      "answers_center_on_long_term_united_states_employment_or_settlement": [
+        "intent_to_return"
+      ],
+      "answer_becomes_evasive_or_defensive_when_challenged": [
+        "delivery",
+        "consistency"
+      ]
+    },
+    "difficulty": 3,
+    "archetypes": [
+      "family_in_us"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_nonimmigrant_intent_guidance",
+        "educationusa_interview_preparation",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-TI-003",
+    "visa_type": "F1",
+    "category": "ties",
+    "question_text": "You mentioned family property. What practical connection does it create for you?",
+    "intent": "Distinguish a meaningful tie from a rehearsed asset list.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "ties.property",
+          "operator": "is_true"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "answer_mentions_only_ownership",
+        "question": "What responsibility do you personally have for it?"
+      },
+      {
+        "when": "applicant_describes_a_future_role",
+        "question": "When would that responsibility begin?"
+      }
+    ],
+    "red_flag_mappings": {
+      "post_study_or_return_plan_is_vague_or_unsupported": [
+        "intent_to_return"
+      ],
+      "answer_sounds_memorized_and_does_not_adapt_to_the_follow_up": [
+        "delivery",
+        "academic_purpose_credibility"
+      ]
+    },
+    "difficulty": 4,
+    "archetypes": [
+      "property_tie"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_nonimmigrant_intent_guidance",
+        "educationusa_interview_preparation",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-TI-004",
+    "visa_type": "F1",
+    "category": "ties",
+    "question_text": "What responsibilities require you to return?",
+    "intent": "Seek concrete personal or economic obligations rather than general attachment.",
+    "trigger_conditions": {
+      "all": [],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "answer_is_only_family_is_here",
+        "question": "What responsibility is specifically yours?"
+      },
+      {
+        "when": "applicant_has_no_personal_obligation",
+        "question": "What professional reason anchors your return plan?"
+      }
+    ],
+    "red_flag_mappings": {
+      "post_study_or_return_plan_is_vague_or_unsupported": [
+        "intent_to_return"
+      ],
+      "answer_sounds_memorized_and_does_not_adapt_to_the_follow_up": [
+        "delivery",
+        "academic_purpose_credibility"
+      ]
+    },
+    "difficulty": 3,
+    "archetypes": [
+      "all_applicants"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_nonimmigrant_intent_guidance",
+        "educationusa_interview_preparation",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-TI-005",
+    "visa_type": "F1",
+    "category": "ties",
+    "question_text": "What professional network have you built in India?",
+    "intent": "Test career ties beyond family statements.",
+    "trigger_conditions": {
+      "all": [],
+      "any": [
+        {
+          "field": "work.total_experience_months",
+          "operator": "greater_than",
+          "value": 0
+        },
+        {
+          "field": "ties.target_roles",
+          "operator": "exists"
+        }
+      ]
+    },
+    "follow_up_chains": [
+      {
+        "when": "answer_is_generic",
+        "question": "Name one employer, mentor, or professional community."
+      },
+      {
+        "when": "applicant_names_a_contact",
+        "question": "How does that relationship support your return plan?"
+      }
+    ],
+    "red_flag_mappings": {
+      "post_study_or_return_plan_is_vague_or_unsupported": [
+        "intent_to_return"
+      ],
+      "program_background_and_career_story_are_not_coherent": [
+        "academic_purpose_credibility"
+      ]
+    },
+    "difficulty": 3,
+    "archetypes": [
+      "work_experience"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_nonimmigrant_intent_guidance",
+        "educationusa_interview_preparation",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-TI-006",
+    "visa_type": "F1",
+    "category": "ties",
+    "question_text": "Do you have a spouse or partner, and where will that person live during your studies?",
+    "intent": "Clarify an important personal tie consistently with the application.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "ties.marital_or_partner_status",
+          "operator": "exists"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "partner_will_be_in_the_united_states",
+        "question": "What status will that person have?"
+      },
+      {
+        "when": "partner_will_remain_in_india",
+        "question": "How does that affect your post-study plan?"
+      }
+    ],
+    "red_flag_mappings": {
+      "answer_conflicts_with_the_visa_application_or_disclosed_history": [
+        "consistency"
+      ],
+      "answers_center_on_long_term_united_states_employment_or_settlement": [
+        "intent_to_return"
+      ],
+      "post_study_or_return_plan_is_vague_or_unsupported": [
+        "intent_to_return"
+      ]
+    },
+    "difficulty": 3,
+    "archetypes": [
+      "partner_or_spouse"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_nonimmigrant_intent_guidance",
+        "educationusa_interview_preparation",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-TI-007",
+    "visa_type": "F1",
+    "category": "ties",
+    "question_text": "Where do your siblings live?",
+    "intent": "Map family distribution and detect omissions.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "ties.siblings_count",
+          "operator": "greater_than",
+          "value": 0
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "siblings_live_abroad",
+        "question": "Do you intend to join them permanently?"
+      },
+      {
+        "when": "answer_conflicts_with_case_file",
+        "question": "Your application records {{ties.primary_sibling_location}}. Explain the difference."
+      }
+    ],
+    "red_flag_mappings": {
+      "answers_center_on_long_term_united_states_employment_or_settlement": [
+        "intent_to_return"
+      ],
+      "answer_conflicts_with_the_visa_application_or_disclosed_history": [
+        "consistency"
+      ]
+    },
+    "difficulty": 2,
+    "archetypes": [
+      "family_in_us",
+      "family_abroad"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_nonimmigrant_intent_guidance",
+        "educationusa_interview_preparation",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-TI-008",
+    "visa_type": "F1",
+    "category": "ties",
+    "question_text": "What do your parents do, and what are their future plans?",
+    "intent": "Connect family circumstances to the applicant's return narrative and sponsor story.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "ties.parents",
+          "operator": "exists"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "occupation_conflicts_with_prior_answer",
+        "question": "Earlier you described {{session.prior_parent_occupation}}. Which occupation is correct?"
+      },
+      {
+        "when": "parents_expect_to_retire",
+        "question": "Will they depend on you financially?"
+      }
+    ],
+    "red_flag_mappings": {
+      "answer_conflicts_with_another_answer_in_the_interview": [
+        "consistency"
+      ],
+      "answer_conflicts_with_the_versioned_case_file_or_supporting_documents": [
+        "consistency"
+      ],
+      "post_study_or_return_plan_is_vague_or_unsupported": [
+        "intent_to_return"
+      ]
+    },
+    "difficulty": 3,
+    "archetypes": [
+      "all_applicants"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_nonimmigrant_intent_guidance",
+        "educationusa_interview_preparation",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-TI-009",
+    "visa_type": "F1",
+    "category": "ties",
+    "question_text": "What role do you have in your family's business or professional practice?",
+    "intent": "Verify a claimed economic tie.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "ties.family_business",
+          "operator": "is_true"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "applicant_has_no_current_role",
+        "question": "What role is planned after graduation?"
+      },
+      {
+        "when": "applicant_claims_a_current_role",
+        "question": "What have you already done in that role?"
+      }
+    ],
+    "red_flag_mappings": {
+      "post_study_or_return_plan_is_vague_or_unsupported": [
+        "intent_to_return"
+      ],
+      "answer_conflicts_with_the_versioned_case_file_or_supporting_documents": [
+        "consistency"
+      ],
+      "answer_sounds_memorized_and_does_not_adapt_to_the_follow_up": [
+        "delivery",
+        "academic_purpose_credibility"
+      ]
+    },
+    "difficulty": 4,
+    "archetypes": [
+      "family_business"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_nonimmigrant_intent_guidance",
+        "educationusa_interview_preparation",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-TI-010",
+    "visa_type": "F1",
+    "category": "ties",
+    "question_text": "Which city in India do you expect to work in after returning?",
+    "intent": "Make the return plan geographically concrete.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "ties.post_study_plan",
+          "operator": "exists"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "applicant_has_no_city_in_mind",
+        "question": "Where are the relevant employers located?"
+      },
+      {
+        "when": "applicant_names_a_city",
+        "question": "Why is that city suitable for your role?"
+      }
+    ],
+    "red_flag_mappings": {
+      "post_study_or_return_plan_is_vague_or_unsupported": [
+        "intent_to_return"
+      ],
+      "program_background_and_career_story_are_not_coherent": [
+        "academic_purpose_credibility"
+      ]
+    },
+    "difficulty": 3,
+    "archetypes": [
+      "all_applicants"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_nonimmigrant_intent_guidance",
+        "educationusa_interview_preparation",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-TI-011",
+    "visa_type": "F1",
+    "category": "ties",
+    "question_text": "Who owns the property you mentioned?",
+    "intent": "Check accuracy of a commonly overstated property tie.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "ties.property",
+          "operator": "is_true"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "property_is_owned_by_parents",
+        "question": "Why did you describe it as your property?"
+      },
+      {
+        "when": "applicant_owns_the_property",
+        "question": "What obligation does ownership create?"
+      }
+    ],
+    "red_flag_mappings": {
+      "answer_conflicts_with_the_versioned_case_file_or_supporting_documents": [
+        "consistency"
+      ],
+      "post_study_or_return_plan_is_vague_or_unsupported": [
+        "intent_to_return"
+      ],
+      "answer_becomes_evasive_or_defensive_when_challenged": [
+        "delivery",
+        "consistency"
+      ]
+    },
+    "difficulty": 4,
+    "archetypes": [
+      "property_tie"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_nonimmigrant_intent_guidance",
+        "educationusa_interview_preparation",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-TI-012",
+    "visa_type": "F1",
+    "category": "ties",
+    "question_text": "What is the strongest single reason you will return?",
+    "intent": "Test prioritization and concise credibility.",
+    "trigger_conditions": {
+      "all": [],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "answer_is_generic",
+        "question": "Be specific about the commitment."
+      },
+      {
+        "when": "answer_conflicts_with_an_earlier_reason",
+        "question": "Earlier you emphasized {{session.prior_return_reason}}. Which reason is primary?"
+      }
+    ],
+    "red_flag_mappings": {
+      "post_study_or_return_plan_is_vague_or_unsupported": [
+        "intent_to_return"
+      ],
+      "answer_conflicts_with_another_answer_in_the_interview": [
+        "consistency"
+      ],
+      "answer_sounds_memorized_and_does_not_adapt_to_the_follow_up": [
+        "delivery",
+        "academic_purpose_credibility"
+      ]
+    },
+    "difficulty": 4,
+    "archetypes": [
+      "all_applicants"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_nonimmigrant_intent_guidance",
+        "educationusa_interview_preparation",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-TI-013",
+    "visa_type": "F1",
+    "category": "ties",
+    "question_text": "You have traveled abroad before. What brought you back after that trip?",
+    "intent": "Use prior compliant travel to test whether the applicant can explain established return behavior.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "history.prior_international_travel_count",
+          "operator": "greater_than",
+          "value": 0
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "answer_is_only_that_the_trip_ended",
+        "question": "What commitment required your return?"
+      },
+      {
+        "when": "answer_conflicts_with_travel_history",
+        "question": "Your travel record shows {{history.primary_trip_return_date}}. Explain the timeline."
+      }
+    ],
+    "red_flag_mappings": {
+      "post_study_or_return_plan_is_vague_or_unsupported": [
+        "intent_to_return"
+      ],
+      "answer_conflicts_with_the_visa_application_or_disclosed_history": [
+        "consistency"
+      ]
+    },
+    "difficulty": 3,
+    "archetypes": [
+      "prior_international_travel"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_nonimmigrant_intent_guidance",
+        "educationusa_interview_preparation",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-TI-014",
+    "visa_type": "F1",
+    "category": "ties",
+    "question_text": "Does your application accurately list every close relative living in the United States?",
+    "intent": "Test completeness of family-in-U.S. disclosure.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "ties.family_in_us",
+          "operator": "is_true"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "applicant_says_yes_despite_a_conflict",
+        "question": "Your case file also lists {{ties.undisclosed_us_relative}}. Explain the omission."
+      },
+      {
+        "when": "applicant_corrects_the_answer",
+        "question": "Why was that relative omitted previously?"
+      }
+    ],
+    "red_flag_mappings": {
+      "answer_conflicts_with_the_visa_application_or_disclosed_history": [
+        "consistency"
+      ],
+      "answers_center_on_long_term_united_states_employment_or_settlement": [
+        "intent_to_return"
+      ],
+      "answer_becomes_evasive_or_defensive_when_challenged": [
+        "delivery",
+        "consistency"
+      ]
+    },
+    "difficulty": 5,
+    "archetypes": [
+      "family_in_us"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_nonimmigrant_intent_guidance",
+        "educationusa_interview_preparation",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-PR-001",
+    "visa_type": "F1",
+    "category": "prior_refusal",
+    "question_text": "When were you refused, under which visa category and section?",
+    "intent": "Establish the documented refusal history accurately.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "history.prior_us_refusals_count",
+          "operator": "greater_than",
+          "value": 0
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "applicant_is_uncertain",
+        "question": "What does your refusal record state?"
+      },
+      {
+        "when": "answer_conflicts_with_case_file",
+        "question": "Your application records {{history.latest_refusal.date}} under {{history.latest_refusal.section}}. Explain the difference."
+      }
+    ],
+    "red_flag_mappings": {
+      "answer_conflicts_with_the_visa_application_or_disclosed_history": [
+        "consistency"
+      ],
+      "answer_conflicts_with_the_versioned_case_file_or_supporting_documents": [
+        "consistency"
+      ]
+    },
+    "difficulty": 2,
+    "archetypes": [
+      "prior_refusal"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_visa_refusal_guidance",
+        "public_reapplication_debriefs",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-PR-002",
+    "visa_type": "F1",
+    "category": "prior_refusal",
+    "question_text": "What has materially changed since your last interview?",
+    "intent": "Test whether reapplication addresses the earlier weakness rather than repeating the same case.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "history.prior_us_refusals_count",
+          "operator": "greater_than",
+          "value": 0
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "applicant_says_nothing_changed",
+        "question": "Why should the result be different now?"
+      },
+      {
+        "when": "applicant_lists_a_change",
+        "question": "Show how that change affects your case."
+      }
+    ],
+    "red_flag_mappings": {
+      "post_study_or_return_plan_is_vague_or_unsupported": [
+        "intent_to_return"
+      ],
+      "documented_funding_does_not_credibly_cover_program_costs": [
+        "financial_credibility"
+      ],
+      "academic_or_program_reason_is_generic_or_unsupported": [
+        "academic_purpose_credibility"
+      ],
+      "answer_becomes_evasive_or_defensive_when_challenged": [
+        "delivery",
+        "consistency"
+      ]
+    },
+    "difficulty": 4,
+    "archetypes": [
+      "prior_refusal"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_visa_refusal_guidance",
+        "public_reapplication_debriefs",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-PR-003",
+    "visa_type": "F1",
+    "category": "prior_refusal",
+    "question_text": "Why are you reapplying now?",
+    "intent": "Test timing and readiness after a prior refusal.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "history.prior_us_refusals_count",
+          "operator": "greater_than",
+          "value": 0
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "the_case_is_unchanged",
+        "question": "What issue have you corrected?"
+      },
+      {
+        "when": "answer_relies_only_on_the_start_date",
+        "question": "Why was that not prepared before the earlier interview?"
+      }
+    ],
+    "red_flag_mappings": {
+      "answer_becomes_evasive_or_defensive_when_challenged": [
+        "delivery",
+        "consistency"
+      ],
+      "answer_conflicts_with_another_answer_in_the_interview": [
+        "consistency"
+      ],
+      "academic_or_program_reason_is_generic_or_unsupported": [
+        "academic_purpose_credibility"
+      ]
+    },
+    "difficulty": 4,
+    "archetypes": [
+      "prior_refusal"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_visa_refusal_guidance",
+        "public_reapplication_debriefs",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-PR-004",
+    "visa_type": "F1",
+    "category": "prior_refusal",
+    "question_text": "Which answer from your previous interview would you explain differently today?",
+    "intent": "Test reflective improvement rather than a newly memorized script.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "history.prior_us_refusals_count",
+          "operator": "greater_than",
+          "value": 0
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "answer_sounds_memorized",
+        "question": "What new fact supports that explanation?"
+      },
+      {
+        "when": "applicant_cannot_identify_an_answer",
+        "question": "What do you believe concerned the previous officer?"
+      }
+    ],
+    "red_flag_mappings": {
+      "answer_sounds_memorized_and_does_not_adapt_to_the_follow_up": [
+        "delivery",
+        "academic_purpose_credibility"
+      ],
+      "answer_becomes_evasive_or_defensive_when_challenged": [
+        "delivery",
+        "consistency"
+      ],
+      "answer_conflicts_with_another_answer_in_the_interview": [
+        "consistency"
+      ]
+    },
+    "difficulty": 5,
+    "archetypes": [
+      "prior_refusal"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_visa_refusal_guidance",
+        "public_reapplication_debriefs",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-PR-005",
+    "visa_type": "F1",
+    "category": "prior_refusal",
+    "question_text": "Why are you applying for the same university and program again?",
+    "intent": "Test an unchanged academic choice after refusal.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "history.prior_us_refusals_count",
+          "operator": "greater_than",
+          "value": 0
+        },
+        {
+          "field": "history.same_program_since_refusal",
+          "operator": "is_true"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "applicant_repeats_the_same_reason",
+        "question": "What makes the choice stronger now?"
+      },
+      {
+        "when": "only_the_start_date_changed",
+        "question": "What changed besides the deferral?"
+      }
+    ],
+    "red_flag_mappings": {
+      "academic_or_program_reason_is_generic_or_unsupported": [
+        "academic_purpose_credibility"
+      ],
+      "answer_conflicts_with_another_answer_in_the_interview": [
+        "consistency"
+      ],
+      "answer_becomes_evasive_or_defensive_when_challenged": [
+        "delivery",
+        "consistency"
+      ]
+    },
+    "difficulty": 4,
+    "archetypes": [
+      "prior_refusal"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_visa_refusal_guidance",
+        "public_reapplication_debriefs",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-PR-006",
+    "visa_type": "F1",
+    "category": "prior_refusal",
+    "question_text": "How has your funding changed since the refusal?",
+    "intent": "Verify the source and credibility of a claimed financial improvement.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "history.prior_us_refusals_count",
+          "operator": "greater_than",
+          "value": 0
+        },
+        {
+          "field": "history.funding_changed_since_refusal",
+          "operator": "is_true"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "a_new_sponsor_was_added",
+        "question": "Why was that sponsor added?"
+      },
+      {
+        "when": "new_funds_appeared",
+        "question": "What is the source and date of those funds?"
+      }
+    ],
+    "red_flag_mappings": {
+      "funding_source_ownership_or_provenance_is_unclear": [
+        "financial_credibility",
+        "consistency"
+      ],
+      "documented_funding_does_not_credibly_cover_program_costs": [
+        "financial_credibility"
+      ],
+      "answer_conflicts_with_the_versioned_case_file_or_supporting_documents": [
+        "consistency"
+      ]
+    },
+    "difficulty": 5,
+    "archetypes": [
+      "prior_refusal",
+      "relative_sponsor"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_visa_refusal_guidance",
+        "public_reapplication_debriefs",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-PR-007",
+    "visa_type": "F1",
+    "category": "prior_refusal",
+    "question_text": "What do you think the previous officer found unconvincing?",
+    "intent": "Assess whether the applicant has addressed an identifiable weakness without treating speculation as fact.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "history.prior_us_refusals_count",
+          "operator": "greater_than",
+          "value": 0
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "applicant_blames_the_officer",
+        "question": "What weakness in your own case have you addressed?"
+      },
+      {
+        "when": "applicant_identifies_an_issue",
+        "question": "What evidence now resolves it?"
+      }
+    ],
+    "red_flag_mappings": {
+      "answer_becomes_evasive_or_defensive_when_challenged": [
+        "delivery",
+        "consistency"
+      ],
+      "post_study_or_return_plan_is_vague_or_unsupported": [
+        "intent_to_return"
+      ],
+      "documented_funding_does_not_credibly_cover_program_costs": [
+        "financial_credibility"
+      ]
+    },
+    "difficulty": 4,
+    "archetypes": [
+      "prior_refusal"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_visa_refusal_guidance",
+        "public_reapplication_debriefs",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-PR-008",
+    "visa_type": "F1",
+    "category": "prior_refusal",
+    "question_text": "How many visa refusals have you had in total?",
+    "intent": "Verify complete refusal disclosure.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "history.prior_us_refusals_count",
+          "operator": "greater_than",
+          "value": 0
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "answer_conflicts_with_application",
+        "question": "Your application records {{history.total_refusal_count}}. Explain the difference."
+      },
+      {
+        "when": "applicant_has_multiple_refusals",
+        "question": "What changed after the most recent refusal?"
+      }
+    ],
+    "red_flag_mappings": {
+      "answer_conflicts_with_the_visa_application_or_disclosed_history": [
+        "consistency"
+      ],
+      "answer_conflicts_with_the_versioned_case_file_or_supporting_documents": [
+        "consistency"
+      ],
+      "answer_becomes_evasive_or_defensive_when_challenged": [
+        "delivery",
+        "consistency"
+      ]
+    },
+    "difficulty": 3,
+    "archetypes": [
+      "prior_refusal",
+      "multiple_refusals"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_visa_refusal_guidance",
+        "public_reapplication_debriefs",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-PR-009",
+    "visa_type": "F1",
+    "category": "prior_refusal",
+    "question_text": "Which answers on your new application differ from the previous one?",
+    "intent": "Surface unexplained changes between applications.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "history.prior_us_refusals_count",
+          "operator": "greater_than",
+          "value": 0
+        },
+        {
+          "field": "history.application_diff_exists",
+          "operator": "is_true"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "applicant_cannot_identify_the_changes",
+        "question": "Who prepared the new application?"
+      },
+      {
+        "when": "applicant_lists_a_change",
+        "question": "Why was the earlier answer different?"
+      }
+    ],
+    "red_flag_mappings": {
+      "answer_conflicts_with_the_visa_application_or_disclosed_history": [
+        "consistency"
+      ],
+      "answer_conflicts_with_another_answer_in_the_interview": [
+        "consistency"
+      ],
+      "answer_becomes_evasive_or_defensive_when_challenged": [
+        "delivery",
+        "consistency"
+      ]
+    },
+    "difficulty": 5,
+    "archetypes": [
+      "prior_refusal"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_visa_refusal_guidance",
+        "public_reapplication_debriefs",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-PR-010",
+    "visa_type": "F1",
+    "category": "prior_refusal",
+    "question_text": "If your core case is unchanged, why do you expect a different result?",
+    "intent": "Apply high-pressure scrutiny to a rapid or materially unchanged reapplication.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "history.prior_us_refusals_count",
+          "operator": "greater_than",
+          "value": 0
+        },
+        {
+          "field": "history.material_change_count",
+          "operator": "equals",
+          "value": 0
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "answer_mentions_only_better_delivery",
+        "question": "What factual weakness have you addressed?"
+      },
+      {
+        "when": "applicant_offers_a_new_explanation",
+        "question": "Why was that fact absent previously?"
+      }
+    ],
+    "red_flag_mappings": {
+      "answer_sounds_memorized_and_does_not_adapt_to_the_follow_up": [
+        "delivery",
+        "academic_purpose_credibility"
+      ],
+      "answer_becomes_evasive_or_defensive_when_challenged": [
+        "delivery",
+        "consistency"
+      ],
+      "answer_conflicts_with_another_answer_in_the_interview": [
+        "consistency"
+      ]
+    },
+    "difficulty": 5,
+    "archetypes": [
+      "prior_refusal"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_visa_refusal_guidance",
+        "public_reapplication_debriefs",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-PR-011",
+    "visa_type": "F1",
+    "category": "prior_refusal",
+    "question_text": "Who prepared your new application, and what did you personally verify before it was submitted?",
+    "intent": "Test ownership of changed application answers after a refusal.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "history.prior_us_refusals_count",
+          "operator": "greater_than",
+          "value": 0
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "a_consultant_prepared_the_application",
+        "question": "Which answers did you independently check?"
+      },
+      {
+        "when": "applicant_cannot_explain_a_changed_field",
+        "question": "Why does the application now state {{history.primary_changed_field}}?"
+      }
+    ],
+    "red_flag_mappings": {
+      "answer_conflicts_with_the_visa_application_or_disclosed_history": [
+        "consistency"
+      ],
+      "answer_becomes_evasive_or_defensive_when_challenged": [
+        "delivery",
+        "consistency"
+      ]
+    },
+    "difficulty": 4,
+    "archetypes": [
+      "prior_refusal"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_visa_refusal_guidance",
+        "public_reapplication_debriefs",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-PR-012",
+    "visa_type": "F1",
+    "category": "prior_refusal",
+    "question_text": "Have you disclosed every previous visa refusal, including refusals by other countries?",
+    "intent": "Test completeness and consistency of the broader refusal history.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "history.prior_us_refusals_count",
+          "operator": "greater_than",
+          "value": 0
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "applicant_says_yes_despite_a_conflict",
+        "question": "Your case file also records {{history.undisclosed_refusal_summary}}. Explain the omission."
+      },
+      {
+        "when": "applicant_adds_an_omitted_refusal",
+        "question": "Why was it absent from the earlier account?"
+      }
+    ],
+    "red_flag_mappings": {
+      "answer_conflicts_with_the_visa_application_or_disclosed_history": [
+        "consistency"
+      ],
+      "answer_conflicts_with_the_versioned_case_file_or_supporting_documents": [
+        "consistency"
+      ],
+      "answer_becomes_evasive_or_defensive_when_challenged": [
+        "delivery",
+        "consistency"
+      ]
+    },
+    "difficulty": 5,
+    "archetypes": [
+      "prior_refusal",
+      "multiple_refusals"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_visa_refusal_guidance",
+        "public_reapplication_debriefs",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-WK-001",
+    "visa_type": "F1",
+    "category": "work",
+    "question_text": "What is your current job, and what do you actually do?",
+    "intent": "Establish current employment accurately and concretely.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "work.total_experience_months",
+          "operator": "greater_than",
+          "value": 0
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "answer_gives_only_a_title",
+        "question": "Describe one responsibility."
+      },
+      {
+        "when": "answer_conflicts_with_resume",
+        "question": "Your resume lists {{work.current_role.title}}. Explain the difference."
+      }
+    ],
+    "red_flag_mappings": {
+      "answer_conflicts_with_the_versioned_case_file_or_supporting_documents": [
+        "consistency"
+      ],
+      "answer_sounds_memorized_and_does_not_adapt_to_the_follow_up": [
+        "delivery",
+        "academic_purpose_credibility"
+      ]
+    },
+    "difficulty": 1,
+    "archetypes": [
+      "work_experience"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_us_student_visa_guidance",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-WK-002",
+    "visa_type": "F1",
+    "category": "work",
+    "question_text": "How does your work relate to {{admission.program}}?",
+    "intent": "Test program-career coherence through current experience.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "work.total_experience_months",
+          "operator": "greater_than",
+          "value": 0
+        },
+        {
+          "field": "admission.program",
+          "operator": "exists"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "work_is_unrelated",
+        "question": "Why are you changing direction now?"
+      },
+      {
+        "when": "work_is_related",
+        "question": "Which skill gap led you to graduate study?"
+      }
+    ],
+    "red_flag_mappings": {
+      "program_background_and_career_story_are_not_coherent": [
+        "academic_purpose_credibility"
+      ],
+      "academic_or_program_reason_is_generic_or_unsupported": [
+        "academic_purpose_credibility"
+      ]
+    },
+    "difficulty": 3,
+    "archetypes": [
+      "work_experience"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_us_student_visa_guidance",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-WK-003",
+    "visa_type": "F1",
+    "category": "work",
+    "question_text": "Why are you leaving your job for this degree?",
+    "intent": "Test the opportunity-cost rationale for full-time study.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "work.currently_employed",
+          "operator": "is_true"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "answer_focuses_only_on_future_salary",
+        "question": "What capability can the degree add?"
+      },
+      {
+        "when": "answer_focuses_on_promotion",
+        "question": "Why can your employer not provide that development?"
+      }
+    ],
+    "red_flag_mappings": {
+      "academic_or_program_reason_is_generic_or_unsupported": [
+        "academic_purpose_credibility"
+      ],
+      "answers_center_on_long_term_united_states_employment_or_settlement": [
+        "intent_to_return"
+      ]
+    },
+    "difficulty": 3,
+    "archetypes": [
+      "work_experience"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_us_student_visa_guidance",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-WK-004",
+    "visa_type": "F1",
+    "category": "work",
+    "question_text": "What did you do after leaving {{work.previous_employer.name}}?",
+    "intent": "Verify a recorded gap following employment.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "work.employment_gap_months",
+          "operator": "greater_than",
+          "value": 0
+        },
+        {
+          "field": "work.previous_employer.name",
+          "operator": "exists"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "answer_is_vague_preparation",
+        "question": "What concrete activity filled that period?"
+      },
+      {
+        "when": "timeline_conflicts_with_resume",
+        "question": "Your resume gives {{work.primary_gap_dates}}. Which dates are correct?"
+      }
+    ],
+    "red_flag_mappings": {
+      "answer_conflicts_with_the_versioned_case_file_or_supporting_documents": [
+        "consistency"
+      ],
+      "answer_becomes_evasive_or_defensive_when_challenged": [
+        "delivery",
+        "consistency"
+      ]
+    },
+    "difficulty": 4,
+    "archetypes": [
+      "gap_years",
+      "work_experience"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_us_student_visa_guidance",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-WK-005",
+    "visa_type": "F1",
+    "category": "work",
+    "question_text": "Give me your employment history in chronological order.",
+    "intent": "Check timeline consistency under pressure.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "work.role_count",
+          "operator": "greater_than",
+          "value": 1
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "applicant_omits_a_role",
+        "question": "What about {{work.omitted_employer}}?"
+      },
+      {
+        "when": "two_roles_overlap",
+        "question": "How were these two roles held at the same time?"
+      }
+    ],
+    "red_flag_mappings": {
+      "answer_conflicts_with_the_versioned_case_file_or_supporting_documents": [
+        "consistency"
+      ],
+      "answer_conflicts_with_another_answer_in_the_interview": [
+        "consistency"
+      ],
+      "answer_is_overlong_off_topic_or_nonresponsive": [
+        "delivery"
+      ]
+    },
+    "difficulty": 3,
+    "archetypes": [
+      "work_experience"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_us_student_visa_guidance",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-WK-006",
+    "visa_type": "F1",
+    "category": "work",
+    "question_text": "Is your employer granting leave, or have you resigned?",
+    "intent": "Clarify employment status and whether the employer is genuinely part of the return plan.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "work.currently_employed",
+          "operator": "is_true"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "applicant_is_on_leave",
+        "question": "When must you return to the employer?"
+      },
+      {
+        "when": "applicant_has_resigned",
+        "question": "Why is the employer still part of your return plan?"
+      }
+    ],
+    "red_flag_mappings": {
+      "answer_conflicts_with_the_versioned_case_file_or_supporting_documents": [
+        "consistency"
+      ],
+      "post_study_or_return_plan_is_vague_or_unsupported": [
+        "intent_to_return"
+      ]
+    },
+    "difficulty": 3,
+    "archetypes": [
+      "work_experience"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_us_student_visa_guidance",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-WK-007",
+    "visa_type": "F1",
+    "category": "work",
+    "question_text": "Your resume and application describe different job duties. Which description is accurate?",
+    "intent": "Exercise an employment consistency conflict.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "conflicts.work_claims",
+          "operator": "conflict_exists"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "applicant_chooses_one_description",
+        "question": "Why was the other version submitted?"
+      },
+      {
+        "when": "applicant_says_both_are_correct",
+        "question": "Separate the duties by role and date."
+      }
+    ],
+    "red_flag_mappings": {
+      "answer_conflicts_with_the_versioned_case_file_or_supporting_documents": [
+        "consistency"
+      ],
+      "answer_conflicts_with_the_visa_application_or_disclosed_history": [
+        "consistency"
+      ],
+      "answer_becomes_evasive_or_defensive_when_challenged": [
+        "delivery",
+        "consistency"
+      ]
+    },
+    "difficulty": 5,
+    "archetypes": [
+      "work_experience",
+      "employment_conflict"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_us_student_visa_guidance",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-WK-008",
+    "visa_type": "F1",
+    "category": "work",
+    "question_text": "Why are you changing from {{work.current_field}} to {{ties.target_field}}?",
+    "intent": "Test the credibility and preparation behind a career pivot.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "archetypes.career_field_switch",
+          "operator": "is_true"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "answer_is_only_personal_interest",
+        "question": "What preparation have you completed?"
+      },
+      {
+        "when": "answer_focuses_only_on_salary",
+        "question": "What academic reason supports the change?"
+      }
+    ],
+    "red_flag_mappings": {
+      "program_background_and_career_story_are_not_coherent": [
+        "academic_purpose_credibility"
+      ],
+      "answers_center_on_long_term_united_states_employment_or_settlement": [
+        "intent_to_return"
+      ],
+      "answer_sounds_memorized_and_does_not_adapt_to_the_follow_up": [
+        "delivery",
+        "academic_purpose_credibility"
+      ]
+    },
+    "difficulty": 4,
+    "archetypes": [
+      "field_switch",
+      "work_experience"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_us_student_visa_guidance",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-WK-009",
+    "visa_type": "F1",
+    "category": "work",
+    "question_text": "What was the most important result you produced at work?",
+    "intent": "Test ownership of resume claims and ability to communicate impact.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "work.total_experience_months",
+          "operator": "greater_than",
+          "value": 0
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "answer_describes_only_a_team_result",
+        "question": "What was your individual contribution?"
+      },
+      {
+        "when": "applicant_cannot_measure_the_result",
+        "question": "How was success evaluated?"
+      }
+    ],
+    "red_flag_mappings": {
+      "program_background_and_career_story_are_not_coherent": [
+        "academic_purpose_credibility"
+      ],
+      "answer_sounds_memorized_and_does_not_adapt_to_the_follow_up": [
+        "delivery",
+        "academic_purpose_credibility"
+      ],
+      "answer_conflicts_with_the_versioned_case_file_or_supporting_documents": [
+        "consistency"
+      ]
+    },
+    "difficulty": 3,
+    "archetypes": [
+      "work_experience"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_us_student_visa_guidance",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-WK-010",
+    "visa_type": "F1",
+    "category": "work",
+    "question_text": "Why have you not been employed during {{work.primary_unemployment_period}}?",
+    "intent": "Probe a substantial unexplained period without moral judgment.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "work.unemployment_months",
+          "operator": "greater_than_or_equal",
+          "value": 6
+        },
+        {
+          "field": "work.primary_unemployment_period",
+          "operator": "exists"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "answer_is_only_exam_preparation",
+        "question": "What did you complete during that time?"
+      },
+      {
+        "when": "applicant_gives_a_personal_reason",
+        "question": "How are you now prepared to resume full-time study?"
+      }
+    ],
+    "red_flag_mappings": {
+      "academic_weakness_or_preparation_gap_is_unexplained": [
+        "academic_purpose_credibility"
+      ],
+      "answer_conflicts_with_the_versioned_case_file_or_supporting_documents": [
+        "consistency"
+      ],
+      "answer_becomes_evasive_or_defensive_when_challenged": [
+        "delivery",
+        "consistency"
+      ]
+    },
+    "difficulty": 4,
+    "archetypes": [
+      "gap_years",
+      "unemployment"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_us_student_visa_guidance",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-WK-011",
+    "visa_type": "F1",
+    "category": "work",
+    "question_text": "Why does your application use a different job title from your resume?",
+    "intent": "Test whether title normalization or exaggeration explains a documented mismatch.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "conflicts.work_title",
+          "operator": "conflict_exists"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "titles_are_said_to_be_equivalent",
+        "question": "Which title did your employer officially use?"
+      },
+      {
+        "when": "one_title_is_inaccurate",
+        "question": "Why was the inaccurate title submitted?"
+      }
+    ],
+    "red_flag_mappings": {
+      "answer_conflicts_with_the_visa_application_or_disclosed_history": [
+        "consistency"
+      ],
+      "answer_conflicts_with_the_versioned_case_file_or_supporting_documents": [
+        "consistency"
+      ],
+      "answer_becomes_evasive_or_defensive_when_challenged": [
+        "delivery",
+        "consistency"
+      ]
+    },
+    "difficulty": 5,
+    "archetypes": [
+      "work_experience",
+      "employment_conflict"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_us_student_visa_guidance",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  },
+  {
+    "id": "F1-WK-012",
+    "visa_type": "F1",
+    "category": "work",
+    "question_text": "Which job in India would use both your existing experience and this degree?",
+    "intent": "Connect past work, proposed study, and a concrete return role.",
+    "trigger_conditions": {
+      "all": [
+        {
+          "field": "work.total_experience_months",
+          "operator": "greater_than",
+          "value": 0
+        },
+        {
+          "field": "admission.program",
+          "operator": "exists"
+        }
+      ],
+      "any": []
+    },
+    "follow_up_chains": [
+      {
+        "when": "answer_names_only_a_broad_industry",
+        "question": "Name a specific role and responsibility."
+      },
+      {
+        "when": "applicant_names_a_role",
+        "question": "Which part of your prior experience would that employer value?"
+      }
+    ],
+    "red_flag_mappings": {
+      "program_background_and_career_story_are_not_coherent": [
+        "academic_purpose_credibility"
+      ],
+      "post_study_or_return_plan_is_vague_or_unsupported": [
+        "intent_to_return"
+      ],
+      "academic_or_program_reason_is_generic_or_unsupported": [
+        "academic_purpose_credibility"
+      ]
+    },
+    "difficulty": 4,
+    "archetypes": [
+      "work_experience"
+    ],
+    "version": 1,
+    "active": true,
+    "source_metadata": {
+      "source_families": [
+        "official_us_student_visa_guidance",
+        "university_international_office_guidance",
+        "public_f1_interview_debriefs"
+      ],
+      "derivation": "Original wording synthesized from recurring public themes and the VisaVoice product requirements; no source wording was copied verbatim.",
+      "rewritten": true
+    }
+  }
+]

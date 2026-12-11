@@ -1,0 +1,41 @@
+{
+  "data": [
+    {
+      "kind": "t1",
+      "data": {
+        "id": "comment_a",
+        "author": "diagnostic_helper",
+        "author_fullname": "t2_helper",
+        "body": "Your answer sounded vague. DM @visa_helper or helper@example.com.",
+        "score": 10,
+        "created_utc": 1704153700,
+        "parent_id": "t3_post_a",
+        "replies": {
+          "kind": "Listing",
+          "data": {
+            "children": [
+              {
+                "kind": "t1",
+                "data": {
+                  "id": "comment_b",
+                  "author": "first_applicant",
+                  "body": "Thanks /u/diagnostic_helper, my number is 98765 43210.",
+                  "score": 2,
+                  "created_utc": 1704153800,
+                  "parent_id": "t1_comment_a",
+                  "replies": ""
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "kind": "more",
+      "data": {
+        "children": ["collapsed_comment"]
+      }
+    }
+  ]
+}

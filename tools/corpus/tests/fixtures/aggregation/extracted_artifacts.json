@@ -1,0 +1,233 @@
+{
+  "questions": [
+    {
+      "id": "question-current-1",
+      "source_post_id": "post-current-1",
+      "source_url": "https://www.reddit.com/r/f1visa/comments/current1",
+      "canonical_question": "Why did you choose this university?",
+      "phrasing_variants": ["Why this university?"],
+      "topic": "university_choice",
+      "typical_position": "opener",
+      "sequence_index": 0,
+      "post_date": "2026-02-01"
+    },
+    {
+      "id": "question-current-2",
+      "source_post_id": "post-current-2",
+      "source_url": "https://www.reddit.com/r/f1visa/comments/current2",
+      "canonical_question": "Why have you selected this university?",
+      "phrasing_variants": ["Why did you pick this university?"],
+      "topic": "university_choice",
+      "typical_position": "mid",
+      "sequence_index": 2,
+      "post_date": "2025-08-15"
+    },
+    {
+      "id": "question-historical-1",
+      "source_post_id": "post-historical-1",
+      "source_url": "https://www.reddit.com/r/f1visa/comments/historical1",
+      "canonical_question": "Why this university?",
+      "phrasing_variants": [],
+      "topic": "university_choice",
+      "typical_position": "opener",
+      "sequence_index": 0,
+      "post_date": "2019-06-01"
+    },
+    {
+      "id": "question-followup-1",
+      "source_post_id": "post-current-1",
+      "source_url": "https://www.reddit.com/r/f1visa/comments/current1",
+      "canonical_question": "Which other universities did you apply to?",
+      "phrasing_variants": ["What other schools did you apply to?"],
+      "topic": "university_choice",
+      "typical_position": "mid",
+      "sequence_index": 1,
+      "followup_of_ref": "source_local_ref_not_persisted",
+      "post_date": "2026-02-01"
+    }
+  ],
+  "heuristics": [
+    {
+      "id": "heuristic-officer",
+      "source_post_id": "heuristic-post-1",
+      "source_url": "https://www.reddit.com/r/f1visa/comments/heuristic1",
+      "claim": "Stated entrepreneurship plans lower approval odds for experienced applicants.",
+      "direction": "lowers",
+      "topic": "immigrant_intent",
+      "profile_conditions": {"work_experience_bands": ["5_to_9_years", "10_plus_years"]},
+      "trigger_pattern": {
+        "summary": "Business-startup plans are stated",
+        "answer_signals": ["plans to start a business"],
+        "exclusions": []
+      },
+      "source_kind": "officer_stated",
+      "evidence_quotes": ["raw officer quote must not survive aggregation"],
+      "post_date": "2026-01-10"
+    },
+    {
+      "id": "heuristic-ama",
+      "source_post_id": "heuristic-post-2",
+      "source_url": "https://www.reddit.com/r/f1visa/comments/heuristic2",
+      "claim": "For high-experience applicants, saying they will start a business can hurt approval odds.",
+      "direction": "lowers",
+      "topic": "immigrant_intent",
+      "profile_conditions": {"work_experience_bands": ["5_to_9_years", "10_plus_years"]},
+      "trigger_pattern": {
+        "summary": "Business-startup plans are stated",
+        "answer_signals": ["plans to start a business"],
+        "exclusions": []
+      },
+      "source_kind": "ama_expert",
+      "evidence_quotes": ["raw AMA quote must not survive aggregation"],
+      "post_date": "2025-11-20"
+    },
+    {
+      "id": "heuristic-commenter",
+      "source_post_id": "heuristic-post-3",
+      "source_url": "https://www.reddit.com/r/f1visa/comments/heuristic3",
+      "claim": "Entrepreneurship plans may reduce visa approval chances for experienced applicants.",
+      "direction": "lowers",
+      "topic": "immigrant_intent",
+      "profile_conditions": {"work_experience_bands": ["5_to_9_years", "10_plus_years"]},
+      "trigger_pattern": {
+        "summary": "Business-startup plans are stated",
+        "answer_signals": ["plans to start a business"],
+        "exclusions": []
+      },
+      "source_kind": "commenter_diagnosis",
+      "evidence_quotes": ["raw commenter quote must not survive aggregation"],
+      "post_date": "2024-05-04"
+    },
+    {
+      "id": "heuristic-self",
+      "source_post_id": "heuristic-post-4",
+      "source_url": "https://www.reddit.com/r/f1visa/comments/heuristic4",
+      "claim": "My business-startup answer lowered my approval odds after years of work.",
+      "direction": "lowers",
+      "topic": "immigrant_intent",
+      "profile_conditions": {"work_experience_bands": ["5_to_9_years", "10_plus_years"]},
+      "trigger_pattern": {
+        "summary": "Business-startup plans are stated",
+        "answer_signals": ["plans to start a business"],
+        "exclusions": []
+      },
+      "source_kind": "op_self_diagnosis",
+      "evidence_quotes": ["raw OP quote must not survive aggregation"],
+      "post_date": "2023-03-14"
+    },
+    {
+      "id": "heuristic-contrary",
+      "source_post_id": "heuristic-post-5",
+      "source_url": "https://www.reddit.com/r/f1visa/comments/heuristic5",
+      "claim": "Entrepreneurship plans may improve visa approval chances for experienced applicants.",
+      "direction": "raises",
+      "topic": "immigrant_intent",
+      "profile_conditions": {"work_experience_bands": ["5_to_9_years", "10_plus_years"]},
+      "trigger_pattern": {
+        "summary": "Business-startup plans are stated",
+        "answer_signals": ["plans to start a business"],
+        "exclusions": []
+      },
+      "source_kind": "commenter_diagnosis",
+      "evidence_quotes": ["raw contrary quote must not survive aggregation"],
+      "post_date": "2024-09-01"
+    },
+    {
+      "id": "heuristic-contrary-duplicate",
+      "source_post_id": "heuristic-post-5",
+      "source_url": "https://www.reddit.com/r/f1visa/comments/heuristic5",
+      "claim": "A business plan may improve approval chances for an experienced applicant.",
+      "direction": "raises",
+      "topic": "immigrant_intent",
+      "profile_conditions": {"work_experience_bands": ["5_to_9_years", "10_plus_years"]},
+      "trigger_pattern": {
+        "summary": "Business-startup plans are stated",
+        "answer_signals": ["plans to start a business"],
+        "exclusions": []
+      },
+      "source_kind": "commenter_diagnosis",
+      "evidence_quotes": ["duplicate quote from the same post"],
+      "post_date": "2024-09-01"
+    },
+    {
+      "id": "heuristic-medium-1",
+      "source_post_id": "heuristic-post-6",
+      "source_url": "https://www.reddit.com/r/f1visa/comments/heuristic6",
+      "claim": "Unclear sponsor income lowers approval odds.",
+      "direction": "lowers",
+      "topic": "funding",
+      "profile_conditions": {
+        "degree_levels": ["masters", "mba"],
+        "funding_types": ["family", "education_loan"]
+      },
+      "trigger_pattern": {
+        "summary": "Sponsor income is unclear",
+        "answer_signals": ["cannot state sponsor income", "gives vague income"],
+        "exclusions": []
+      },
+      "source_kind": "commenter_diagnosis",
+      "evidence_quotes": ["raw quote"],
+      "post_date": "2025-07-01"
+    },
+    {
+      "id": "heuristic-medium-2",
+      "source_post_id": "heuristic-post-7",
+      "source_url": "https://www.reddit.com/r/f1visa/comments/heuristic7",
+      "claim": "Not knowing a sponsor's income hurts approval chances.",
+      "direction": "lowers",
+      "topic": "funding",
+      "profile_conditions": {
+        "funding_types": ["education_loan", "family"],
+        "degree_levels": ["mba", "masters"]
+      },
+      "trigger_pattern": {
+        "answer_signals": ["gives vague income", "cannot state sponsor income"],
+        "exclusions": [],
+        "summary": "Sponsor income is unclear"
+      },
+      "source_kind": "op_self_diagnosis",
+      "evidence_quotes": ["raw quote"],
+      "post_date": "2024-08-01"
+    },
+    {
+      "id": "heuristic-low-1",
+      "source_post_id": "heuristic-post-8",
+      "source_url": "https://www.reddit.com/r/f1visa/comments/heuristic8",
+      "claim": "Wearing a blue shirt raises approval odds.",
+      "direction": "raises",
+      "topic": "presentation",
+      "profile_conditions": {},
+      "trigger_pattern": {
+        "summary": "Applicant wears a blue shirt",
+        "answer_signals": ["blue shirt"],
+        "exclusions": []
+      },
+      "source_kind": "op_self_diagnosis",
+      "evidence_quotes": ["raw quote"],
+      "post_date": "2025-04-01"
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "outcome-current-approved",
+      "source_post_id": "outcome-post-1",
+      "outcome": "approved",
+      "interview_month": "2026-02-01",
+      "post_date": "2026-02-12"
+    },
+    {
+      "id": "outcome-current-refused",
+      "source_post_id": "outcome-post-2",
+      "outcome": "refused_214b",
+      "interview_month": "2025-08-01",
+      "post_date": "2025-08-08"
+    },
+    {
+      "id": "outcome-historical-approved",
+      "source_post_id": "outcome-post-3",
+      "outcome": "approved",
+      "interview_month": "2019-06-01",
+      "post_date": "2019-06-10"
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  infra-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Validate infrastructure
+        shell: bash
+        run: infra/validate.sh
+
+  backend-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v8.3.2
+        with:
+          version: "0.10.0"
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+
+      - name: Install backend dependencies
+        working-directory: backend
+        run: uv sync --frozen
+
+      - name: Compile backend and migrations
+        working-directory: backend
+        run: uv run python -m compileall backend alembic
+
+      - name: Lint backend
+        working-directory: backend
+        run: uv run ruff check backend tests alembic
+
+      - name: Test backend
+        working-directory: backend
+        run: uv run pytest
+
+      - name: Lint voice harness and fixture generator
+        working-directory: backend
+        run: |
+          uv run ruff check ../tools ../scripts/regenerate_voice_test_audio.py
+          uv run ruff format --check ../tools ../scripts/regenerate_voice_test_audio.py
+
+      - name: Test voice harness
+        working-directory: backend
+        env:
+          PYTHONPATH: ..
+        run: uv run python -m unittest discover -s ../tools/tests -v
+
+  frontend-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: Verify frontend
+        working-directory: frontend
+        run: npm run verify
+
+  linux-amd64-container-smoke:
+    runs-on: ubuntu-latest
+    needs:
+      - infra-validation
+      - backend-checks
+      - frontend-checks
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Build linux/amd64 images
+        shell: bash
+        run: |
+          set -euo pipefail
+          infra/gcp/build-images.sh \
+            --apply \
+            --load \
+            --tag "ci-${GITHUB_SHA}"
+
+      - name: Smoke-test all service roles
+        shell: bash
+        run: |
+          set -euo pipefail
+          source infra/gcp/.generated/images.env
+          docker run --rm "$HARNESS_IMAGE" --help | grep -Fq -- '--scenario'
+          infra/docker/container-smoke.sh "$BACKEND_IMAGE" "$FRONTEND_IMAGE"
