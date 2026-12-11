@@ -1,0 +1,151 @@
+name: Deploy Production
+
+on:
+  workflow_run:
+    workflows:
+      - CI
+    branches:
+      - main
+    types:
+      - completed
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: visavoice-production-rollout
+  cancel-in-progress: false
+
+env:
+  GCP_PROJECT_ID: visavoice-gcp-project
+  GCP_REGION: asia-south1
+  GITHUB_REPOSITORY_EXPECTED: blablamukul/visa-interview-ai
+  PUBLIC_BASE_URL: ${{ vars.PROD_BASE_URL }}
+  TLS_MODE: ${{ vars.TLS_MODE || 'acme-ip' }}
+  ACME_EMAIL: ${{ vars.ACME_EMAIL }}
+
+jobs:
+  deploy:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.head_branch == 'main' &&
+       github.event.workflow_run.head_repository.full_name == 'blablamukul/visa-interview-ai')
+    runs-on: ubuntu-latest
+    environment: production
+
+    steps:
+      - name: Resolve deployment commit
+        id: release
+        shell: bash
+        env:
+          WORKFLOW_RUN_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          deploy_sha="${WORKFLOW_RUN_SHA:-$GITHUB_SHA}"
+          [[ "$deploy_sha" =~ ^[0-9a-f]{40}$ ]]
+          echo "sha=$deploy_sha" >> "$GITHUB_OUTPUT"
+          echo "DEPLOY_SHA=$deploy_sha" >> "$GITHUB_ENV"
+
+      - name: Checkout successful commit
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ steps.release.outputs.sha }}
+
+      - name: Enforce trusted deployment source
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          WORKFLOW_RUN_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          WORKFLOW_RUN_REPOSITORY: ${{ github.event.workflow_run.head_repository.full_name }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$DEPLOY_SHA"
+          if [[ "$EVENT_NAME" == "workflow_run" ]]; then
+            test "$WORKFLOW_RUN_BRANCH" = main
+            test "$WORKFLOW_RUN_REPOSITORY" = "$GITHUB_REPOSITORY_EXPECTED"
+          else
+            test "$GITHUB_REF" = refs/heads/main
+            test "$GITHUB_REPOSITORY" = "$GITHUB_REPOSITORY_EXPECTED"
+          fi
+
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOYER_SERVICE_ACCOUNT }}
+
+      - name: Set up gcloud
+        uses: google-github-actions/setup-gcloud@v3
+        with:
+          version: "553.0.0"
+          project_id: visavoice-gcp-project
+
+      - name: Configure Artifact Registry authentication
+        shell: bash
+        run: gcloud auth configure-docker asia-south1-docker.pkg.dev --quiet
+
+      - name: Preflight deployment permissions
+        shell: bash
+        run: infra/gcp/verify.sh --predeploy
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Build and push immutable linux/amd64 images
+        shell: bash
+        run: |
+          set -euo pipefail
+          infra/gcp/build-images.sh \
+            --apply \
+            --push \
+            --tag "$DEPLOY_SHA"
+          source infra/gcp/.generated/images.env
+          {
+            echo "BACKEND_IMAGE=$BACKEND_IMAGE"
+            echo "FRONTEND_IMAGE=$FRONTEND_IMAGE"
+            echo "HARNESS_IMAGE=$HARNESS_IMAGE"
+            echo "ACME_RENEWER_IMAGE=$ACME_RENEWER_IMAGE"
+          } >> "$GITHUB_ENV"
+
+      - name: Verify ACME renewer image contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="$(docker run --rm --entrypoint certbot "$ACME_RENEWER_IMAGE" --version)"
+          test "$version" = "certbot 5.7.0"
+
+      - name: Verify deployed voice harness image contract
+        shell: bash
+        run: docker run --rm "$HARNESS_IMAGE" --help | grep -Fq -- '--scenario'
+
+      - name: Migrate, sync registries, and deploy services
+        shell: bash
+        run: |
+          set -euo pipefail
+          infra/gcp/deploy.sh \
+            --apply \
+            --backend-image "$BACKEND_IMAGE" \
+            --frontend-image "$FRONTEND_IMAGE" \
+            --harness-image "$HARNESS_IMAGE" \
+            --acme-renewer-image "$ACME_RENEWER_IMAGE"
+
+      - name: Verify resource inventory
+        shell: bash
+        run: infra/gcp/verify.sh --no-smoke
+
+      - name: Upload deployment readback
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: visavoice-production-${{ steps.release.outputs.sha }}
+          path: |
+            infra/gcp/.generated/deploy-readback.json
+            infra/gcp/.generated/harness-job-readback.json
+            infra/gcp/.generated/harness-status.json
+            infra/gcp/.generated/m3-judgment-runtime-status.json
+            infra/gcp/.generated/acme-status.json
+          if-no-files-found: warn
+          retention-days: 30

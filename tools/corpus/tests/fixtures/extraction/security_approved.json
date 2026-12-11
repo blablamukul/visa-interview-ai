@@ -1,0 +1,194 @@
+{
+  "post": {
+    "id": "reddit_fixture_security",
+    "source_platform": "reddit",
+    "source_id": "fixture_security",
+    "source_url": "https://www.reddit.com/r/f1visa/comments/fixture_security/interview/",
+    "subreddit": "f1visa",
+    "title": "F1 interview approved at Chennai",
+    "sanitized_text": "My interview was in June 2026 at Chennai. I was applying for an MS in computer science funded by an education loan.\nVO: Why this university?\nMe: The curriculum matches my prior software work.\nVO: What will you do after graduation?\nMe: I will return to India to work in software.\nVO: Do you intend to harm anyone in the United States?\nMe: No.\nVO: Do you know how to make explosives?\nMe: No.\nThe officer said, \"Your visa is approved.\"\nThe interview lasted about two minutes.",
+    "top_comments": [
+      {
+        "source_id": "tip_comment",
+        "parent_id": "t3_fixture_security",
+        "body": "Keep answers concise and tie the program to your prior work.",
+        "score": 42,
+        "source_created_at": "2026-06-18T10:05:00Z"
+      },
+      {
+        "source_id": "diagnosis_comment",
+        "parent_id": "t3_fixture_security",
+        "body": "Nine years of experience plus saying you will start a business can sound like an immigrant-intent concern.",
+        "score": 15,
+        "source_created_at": "2026-06-18T10:10:00Z"
+      }
+    ],
+    "post_type": "interview_experience",
+    "relevance_score": 0.95,
+    "score": 87,
+    "comment_count": 2,
+    "source_created_at": "2026-06-18T10:00:00Z",
+    "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "pii_scrub_version": "regex-v1",
+    "source_metadata": {
+      "matched_signals": [
+        "dialogue_transcript",
+        "outcome_reported"
+      ]
+    }
+  },
+  "response": {
+    "schema_version": "corpus-extraction.v2",
+    "classification": {
+      "primary_visa_class": "F1",
+      "post_type": "interview_experience",
+      "usable": true,
+      "experience_bearing": true,
+      "confidence": 0.99,
+      "rationale": "First-person interview transcript with explicit questions and result.",
+      "evidence_quote": "The officer said, \"Your visa is approved.\""
+    },
+    "questions": [
+      {
+        "question_ref": "q1",
+        "canonical_question": "Why did you choose this university?",
+        "phrasing_variants": [
+          "Why this university?"
+        ],
+        "topic": "program_choice",
+        "typical_position": "opener",
+        "sequence_index": 0,
+        "followup_of": null,
+        "consulate": "Chennai",
+        "is_security_question": false,
+        "security_question_kind": null,
+        "evidence_quote": "VO: Why this university?"
+      },
+      {
+        "question_ref": "q2",
+        "canonical_question": "What will you do after graduation?",
+        "phrasing_variants": [
+          "What will you do after graduation?"
+        ],
+        "topic": "post_graduation",
+        "typical_position": "mid",
+        "sequence_index": 1,
+        "followup_of": "q1",
+        "consulate": "Chennai",
+        "is_security_question": false,
+        "security_question_kind": null,
+        "evidence_quote": "VO: What will you do after graduation?"
+      },
+      {
+        "question_ref": "q3",
+        "canonical_question": "Do you intend to harm anyone in the United States?",
+        "phrasing_variants": [
+          "Do you intend to harm anyone in the United States?"
+        ],
+        "topic": "security_screening",
+        "typical_position": "closer",
+        "sequence_index": 2,
+        "followup_of": null,
+        "consulate": "Chennai",
+        "is_security_question": false,
+        "security_question_kind": null,
+        "evidence_quote": "VO: Do you intend to harm anyone in the United States?"
+      },
+      {
+        "question_ref": "q4",
+        "canonical_question": "Do you know how to make explosives?",
+        "phrasing_variants": [
+          "Do you know how to make explosives?"
+        ],
+        "topic": "security_screening",
+        "typical_position": "closer",
+        "sequence_index": 3,
+        "followup_of": "q3",
+        "consulate": "Chennai",
+        "is_security_question": false,
+        "security_question_kind": null,
+        "evidence_quote": "VO: Do you know how to make explosives?"
+      }
+    ],
+    "heuristics": [
+      {
+        "claim": "For applicants with substantial work experience, stating an immediate business-launch plan may raise immigrant-intent concern.",
+        "direction": "lowers",
+        "topic": "immigrant_intent",
+        "profile_conditions": {
+          "degree_levels": [],
+          "work_experience_bands": [
+            "5_to_9_years"
+          ],
+          "funding_types": [],
+          "program_fields": [],
+          "home_countries": [],
+          "prior_refusal": null,
+          "career_change": null,
+          "academic_gap": null
+        },
+        "trigger_pattern": {
+          "summary": "The applicant says they will start a business after study.",
+          "answer_signals": [
+            "will start a business"
+          ],
+          "exclusions": []
+        },
+        "source_kind": "commenter_diagnosis",
+        "evidence_quotes": [
+          "Nine years of experience plus saying you will start a business can sound like an immigrant-intent concern."
+        ],
+        "post_outcome": null
+      }
+    ],
+    "tips": [
+      {
+        "advice": "Keep answers concise and connect the program to prior work.",
+        "topic": "answer_delivery",
+        "applies_to_profile": {
+          "degree_levels": [],
+          "work_experience_bands": [],
+          "funding_types": [],
+          "program_fields": [],
+          "home_countries": [],
+          "prior_refusal": null,
+          "career_change": null,
+          "academic_gap": null
+        },
+        "quality_signals": {
+          "post_score": 87,
+          "comment_score": 42,
+          "author_credibility_markers": [],
+          "community_agreement_signals": [
+            "high_comment_score"
+          ]
+        },
+        "evidence_quotes": [
+          "Keep answers concise and tie the program to your prior work."
+        ]
+      }
+    ],
+    "outcome": {
+      "profile_sketch": {
+        "degree_level": "masters",
+        "program_field": "computer science",
+        "university": null,
+        "work_experience_years": null,
+        "work_experience_band": null,
+        "funding_types": [
+          "education_loan"
+        ],
+        "prior_refusals": null,
+        "home_country": "India",
+        "career_plan": "Return to India to work in software."
+      },
+      "consulate": "Chennai",
+      "interview_month": "2026-06-01",
+      "outcome": "approved",
+      "refusal_reason_stated": null,
+      "security_questions_present": false,
+      "duration_hint": "about two minutes",
+      "evidence_quote": "The officer said, \"Your visa is approved.\""
+    }
+  }
+}

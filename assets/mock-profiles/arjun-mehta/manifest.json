@@ -1,0 +1,272 @@
+{
+  "case_file": {
+    "academics": {
+      "cgpa": "8.12/10",
+      "completion_date": "2025-05-30",
+      "degree": "Bachelor of Technology in Computer Science",
+      "gap_years": 1,
+      "gre": {
+        "total": 318
+      },
+      "historical_backlogs": 0,
+      "ielts": {
+        "overall": 7.0
+      },
+      "institution": "Malwa Institute of Digital Engineering",
+      "outstanding_backlogs": 0,
+      "start_date": "2021-08-02"
+    },
+    "admission": {
+      "degree_level": "masters",
+      "institution": "Middlebrook State University",
+      "other_applications": [
+        {
+          "institution": "Lakeshore Polytechnic University",
+          "outcome": "admitted"
+        },
+        {
+          "institution": "Purdue University",
+          "outcome": "rejected"
+        }
+      ],
+      "program": "Master of Science in Computer Science",
+      "program_end": "2028-05-19",
+      "program_start": "2026-08-24",
+      "ranking_tier": "regional_mid"
+    },
+    "archetypes": [
+      "loan_funded",
+      "gap_years",
+      "regional_university",
+      "stem_masters_default",
+      "document_gapfill_conflict"
+    ],
+    "completeness_score": 98,
+    "finances": {
+      "education_loan_documented_inr": 3800000,
+      "family_savings_inr": 850000,
+      "first_year_total_usd": 46000,
+      "insurance_and_books_usd": 3000,
+      "living_usd": 14600,
+      "planning_exchange_rate_inr_per_usd": 84,
+      "sponsor_annual_income_inr": 1420000,
+      "tuition_usd": 28400
+    },
+    "history": {
+      "prior_us_refusals": [],
+      "work_experience": []
+    },
+    "identity": {
+      "age": 22,
+      "city": "Indore",
+      "date_of_birth": "2003-11-14",
+      "full_name": "Arjun Mehta",
+      "passport_country": "India",
+      "state": "Madhya Pradesh"
+    },
+    "interview_date": "2026-08-05",
+    "ties_and_intent": {
+      "family_abroad": [],
+      "family_in_india": "Parents and grandmother in Indore",
+      "post_study_plan": "Return to India for backend and product engineering in health-tech and pharmacy logistics.",
+      "property_or_business": "Family pharmacy and jointly owned family apartment"
+    },
+    "visa_type": "F1"
+  },
+  "consistency": {
+    "material_discrepancies": [
+      {
+        "documented_amount_inr": 3800000,
+        "field": "finances.education_loan.sanctioned_amount_inr",
+        "key": "education_loan_amount",
+        "self_reported_amount_inr": 4000000,
+        "severity": "material"
+      }
+    ]
+  },
+  "display_name": "Arjun Mehta",
+  "documents": [
+    {
+      "document_id": "0793ec2f6228147adde0bc05a88a061a",
+      "document_label": "STUDENT ELIGIBILITY AND FUNDING SUMMARY",
+      "expected_claims": {
+        "applicant_name": "Arjun Mehta",
+        "citizenship": "India",
+        "date_of_birth": "2003-11-14",
+        "degree_level": "masters",
+        "document_is_specimen": true,
+        "education_loan_inr": 3800000,
+        "education_loan_usd": 45238,
+        "family_funds_inr": 850000,
+        "family_funds_usd": 10119,
+        "first_year_cost_usd": 46000,
+        "institution": "Middlebrook State University",
+        "planning_exchange_rate_inr_per_usd": 84,
+        "program": "Master of Science in Computer Science",
+        "program_end": "2028-05-19",
+        "program_start": "2026-08-24",
+        "specimen_student_reference": "SPEC-N-MSU-260184",
+        "student_id": "MSU-SPEC-260184",
+        "total_available_usd": 55357
+      },
+      "expected_claims_sha256": "87d9e52e61c186215a1784c4005b433aaae17081ce9fe4c36ec5e3c1e6cd4724",
+      "filename": "01-i20-style-specimen.pdf",
+      "is_fictional": true,
+      "issue_date": "2026-05-15",
+      "issuer": "Middlebrook State University",
+      "issuer_location": "Middlebrook, Ohio  /  middlebrook-state.example",
+      "kind": "i20_style",
+      "page_count": 1,
+      "path": "arjun-mehta/01-i20-style-specimen.pdf",
+      "pdf_sha256": "9dc9b2889c8aed1a5686a9fac447ac05b95c4ea7e1f2097ee96b97e2b2a7a47c"
+    },
+    {
+      "document_id": "377b1b814a626e0c1f6af7e980f22619",
+      "document_label": "GRADUATE ADMISSION LETTER",
+      "expected_claims": {
+        "admission_status": "unconditional",
+        "admission_term": "Fall 2026",
+        "applicant_name": "Arjun Mehta",
+        "application_id": "MSU-ADM-26-0184-SPEC",
+        "degree_level": "masters",
+        "document_is_specimen": true,
+        "institution": "Middlebrook State University",
+        "program": "Master of Science in Computer Science",
+        "program_end": "2028-05-19",
+        "program_start": "2026-08-24"
+      },
+      "expected_claims_sha256": "42aa6bae38830dd433631e63f6fd6db892e5ce22f6a6556e94a1efbc553dcf58",
+      "filename": "02-admission-letter-specimen.pdf",
+      "is_fictional": true,
+      "issue_date": "2026-02-12",
+      "issuer": "Middlebrook State University",
+      "issuer_location": "Graduate Admissions  /  middlebrook-state.example",
+      "kind": "admission_letter",
+      "page_count": 1,
+      "path": "arjun-mehta/02-admission-letter-specimen.pdf",
+      "pdf_sha256": "30d261c86c5ae91b5aa857801b9e0c324b462f64df9ddf73bbc748ba7b954041"
+    },
+    {
+      "document_id": "cab188e73fa76c97b6b5443843a10630",
+      "document_label": "SIX-MONTH SAVINGS STATEMENT",
+      "expected_claims": {
+        "account_holders": [
+          "Dinesh Mehta",
+          "Arjun Mehta"
+        ],
+        "account_last_four": "4821",
+        "applicant_name": "Arjun Mehta",
+        "average_balance_inr": 824500,
+        "closing_balance_inr": 850000,
+        "document_is_specimen": true,
+        "opening_balance_inr": 802000,
+        "statement_end": "2026-05-31",
+        "statement_start": "2025-12-01",
+        "total_credits_inr": 236000,
+        "total_debits_inr": 188000
+      },
+      "expected_claims_sha256": "6b673c3b8008a7f10e78d1eb833615d69797c95306a8a1b947d13170f10ecb22",
+      "filename": "03-bank-statement-specimen.pdf",
+      "is_fictional": true,
+      "issue_date": "2026-06-03",
+      "issuer": "Bank of Ashwapur",
+      "issuer_location": "Indore Education Banking Desk  /  ashwapur-bank.example",
+      "kind": "bank_statement",
+      "page_count": 1,
+      "path": "arjun-mehta/03-bank-statement-specimen.pdf",
+      "pdf_sha256": "20e08cf8d6fc39808ca1d44c35e6270cb2e591faea298e486f10971e0bcca390"
+    },
+    {
+      "document_id": "69a63103dff2f3af0c8a01670a6d4224",
+      "document_label": "EDUCATION LOAN SANCTION",
+      "expected_claims": {
+        "applicant_name": "Arjun Mehta",
+        "borrower": "Arjun Mehta",
+        "co_borrower": "Dinesh Mehta",
+        "disbursement_method": "direct_to_institution",
+        "document_is_specimen": true,
+        "institution": "Middlebrook State University",
+        "interest_rate_percent": 10.25,
+        "program": "Master of Science in Computer Science",
+        "reference": "BA-EDU-2026-0417-SPEC",
+        "sanctioned_amount_inr": 3800000,
+        "valid_until": "2026-09-30"
+      },
+      "expected_claims_sha256": "0ae13ebf64f55aa35cb583c084f60f9369e7d0565aa11e58eda169c1e9a49938",
+      "filename": "04-education-loan-sanction-specimen.pdf",
+      "funding_type": "education_loan",
+      "is_fictional": true,
+      "issue_date": "2026-04-17",
+      "issuer": "Bank of Ashwapur",
+      "issuer_location": "Education Finance Division  /  ashwapur-bank.example",
+      "kind": "funding_evidence",
+      "page_count": 1,
+      "path": "arjun-mehta/04-education-loan-sanction-specimen.pdf",
+      "pdf_sha256": "d04ffd0776ee1e6717e182fc743759253b05605447197a1c7ccb094434d2b527"
+    },
+    {
+      "document_id": "180d7ce36451f47e3a764216d801f0f4",
+      "document_label": "CONSOLIDATED ACADEMIC TRANSCRIPT",
+      "expected_claims": {
+        "applicant_name": "Arjun Mehta",
+        "cgpa": 8.12,
+        "degree_awarded": true,
+        "document_is_specimen": true,
+        "historical_backlogs": 0,
+        "institution": "Malwa Institute of Digital Engineering",
+        "outstanding_backlogs": 0,
+        "program": "Bachelor of Technology in Computer Science",
+        "program_end": "2025-05-30",
+        "program_start": "2021-08-02",
+        "scale": 10,
+        "semester_gpas": [
+          7.6,
+          7.85,
+          7.95,
+          8.05,
+          8.2,
+          8.25,
+          8.45,
+          8.61
+        ]
+      },
+      "expected_claims_sha256": "621aa52eb0bb3f09dba7a118db6a0700d8e680ee3babad3503dd59424e49bef8",
+      "filename": "05-academic-transcript-specimen.pdf",
+      "is_fictional": true,
+      "issue_date": "2025-07-10",
+      "issuer": "Malwa Institute of Digital Engineering",
+      "issuer_location": "Indore, Madhya Pradesh  /  mide.example",
+      "kind": "academic_transcript",
+      "page_count": 1,
+      "path": "arjun-mehta/05-academic-transcript-specimen.pdf",
+      "pdf_sha256": "135c870b4d9bad6e7e4cf976eb66efcf62b2fb3c62a7a2f8ffb088c031ba23e7"
+    }
+  ],
+  "gap_fill": {
+    "education_loan": {
+      "answer_text": "Bank of Ashwapur sanctioned INR 40 lakh, with my father as co-signer.",
+      "self_reported_amount_inr": 4000000
+    },
+    "family_abroad": [],
+    "family_ties": "My parents and grandmother live in Indore, and my father runs our family pharmacy there.",
+    "gap_explanation": "After graduation I helped digitize inventory and supplier tracking for my family's pharmacy while preparing my applications.",
+    "post_study_plan": "I will return to India for backend or product engineering roles in health-tech and pharmacy logistics.",
+    "prior_refusals": [],
+    "social_media": [
+      "linkedin.com/in/arjun-mehta-specimen",
+      "@arjunm_specimen"
+    ],
+    "why_this_university": "Middlebrook combines applied distributed systems with a health-informatics capstone that matches the pharmacy operations work I have already done."
+  },
+  "generated_at": "2026-07-18T00:00:00Z",
+  "manifest_version": "m2-specimens-v1",
+  "profile_slug": "arjun-mehta",
+  "stable_ids": {
+    "case_file_id": "3c572d048f9a7be495eda8dab2d9fa41",
+    "case_file_version": 1,
+    "firebase_uid": "vv_seed_m2_arjun_v1",
+    "organization_id": "ed64892885ce0be5f52b2bd93f78631e",
+    "organization_slug": "seed-arjun-mehta",
+    "user_id": "ac84bf3cd52833c4b083b18b871d1ba9"
+  }
+}

@@ -1,0 +1,17 @@
+**
+!backend
+!backend/**
+!assets
+!assets/ambience
+!assets/ambience/**
+!assets/mock-profiles
+!assets/mock-profiles/**
+!infra
+!infra/docker
+!infra/docker/backend-entrypoint.sh
+!infra/docker/release-task.sh
+backend/.pytest_cache
+backend/.ruff_cache
+backend/.venv
+backend/**/__pycache__
+backend/**/*.pyc

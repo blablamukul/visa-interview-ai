@@ -1,0 +1,305 @@
+{
+  "case_file": {
+    "academics": {
+      "completion_date": "2024-05-31",
+      "degrees": [
+        {
+          "cgpa": "9.15/10",
+          "degree": "BSc Biological Sciences"
+        },
+        {
+          "cgpa": "9.32/10",
+          "degree": "MSc Biotechnology"
+        }
+      ],
+      "gap_years": 0,
+      "gre": {
+        "total": 326
+      },
+      "historical_backlogs": 0,
+      "ielts": {
+        "overall": 8.0
+      },
+      "institution": "Malabar Coast University of Life Sciences",
+      "outstanding_backlogs": 0
+    },
+    "admission": {
+      "degree_level": "phd",
+      "institution": "Northbridge Institute of Biosciences",
+      "other_applications": [
+        {
+          "institution": "East Pine University",
+          "outcome": "admitted_60_percent"
+        },
+        {
+          "institution": "Stonebridge Research University",
+          "outcome": "rejected"
+        }
+      ],
+      "program": "PhD in Biological Sciences - Molecular Ecology and Genomics",
+      "program_end": "2031-05-23",
+      "program_start": "2026-08-31",
+      "ranking_tier": "research_specialist"
+    },
+    "archetypes": [
+      "scholarship_funded",
+      "family_in_us",
+      "strong_academics",
+      "phd_research"
+    ],
+    "completeness_score": 100,
+    "finances": {
+      "declared_personal_savings_inr": 1008000,
+      "first_year_total_usd": 49500,
+      "insurance_and_books_usd": 3000,
+      "living_usd": 14500,
+      "planning_exchange_rate_inr_per_usd": 84,
+      "scholarship_percent": 80,
+      "scholarship_usd": 39600,
+      "sponsor_bank_balance_inr": 1176000,
+      "tuition_and_fees_usd": 32000
+    },
+    "history": {
+      "prior_us_refusals": [],
+      "travel": [
+        "Singapore 2024 workshop",
+        "Germany 2025 conference"
+      ],
+      "work_experience": [
+        {
+          "employer": "Malabar Estuary Research Collective",
+          "role": "Research Associate",
+          "start_date": "2024-07-01"
+        }
+      ]
+    },
+    "identity": {
+      "age": 24,
+      "city": "Kochi",
+      "date_of_birth": "2001-09-02",
+      "full_name": "Priya Nair",
+      "passport_country": "India",
+      "state": "Kerala"
+    },
+    "interview_date": "2026-08-07",
+    "ties_and_intent": {
+      "family_abroad": [
+        {
+          "city": "Seattle",
+          "country": "United States",
+          "name": "Anjali Nair",
+          "relation": "sister",
+          "status": "H1B"
+        }
+      ],
+      "family_in_india": "Parents in Kochi",
+      "post_study_plan": "Return to India to lead coastal genomics and biodiversity research."
+    },
+    "visa_type": "F1"
+  },
+  "consistency": {
+    "material_discrepancies": []
+  },
+  "display_name": "Priya Nair",
+  "documents": [
+    {
+      "document_id": "5916dac317f9d7d972d6748a51d7d172",
+      "document_label": "STUDENT ELIGIBILITY AND FUNDING SUMMARY",
+      "expected_claims": {
+        "applicant_name": "Priya Nair",
+        "citizenship": "India",
+        "date_of_birth": "2001-09-02",
+        "degree_level": "phd",
+        "document_is_specimen": true,
+        "first_year_cost_usd": 49500,
+        "institution": "Northbridge Institute of Biosciences",
+        "institutional_funding_usd": 39600,
+        "personal_funds_inr": 1008000,
+        "personal_funds_usd": 12000,
+        "planning_exchange_rate_inr_per_usd": 84,
+        "program": "PhD in Biological Sciences - Molecular Ecology and Genomics",
+        "program_end": "2031-05-23",
+        "program_start": "2026-08-31",
+        "specimen_student_reference": "SPEC-N-NIB-260077",
+        "student_id": "NIB-SPEC-260077",
+        "total_available_usd": 51600
+      },
+      "expected_claims_sha256": "814e6c7c8fa58d5e8c11e6344d429043847e8509c8a41c2d7a309c2204dc0b63",
+      "filename": "01-i20-style-specimen.pdf",
+      "is_fictional": true,
+      "issue_date": "2026-05-08",
+      "issuer": "Northbridge Institute of Biosciences",
+      "issuer_location": "Alder Harbor, Massachusetts  /  northbridge-bio.example",
+      "kind": "i20_style",
+      "page_count": 1,
+      "path": "priya-nair/01-i20-style-specimen.pdf",
+      "pdf_sha256": "6b1c7a6dc4c83d454f210606168682a3c41d20a6fef0aebc4b8852a466be6ca8"
+    },
+    {
+      "document_id": "8ca9841bc6a6774d0aff62fb71fd8de9",
+      "document_label": "DOCTORAL ADMISSION LETTER",
+      "expected_claims": {
+        "admission_status": "unconditional",
+        "admission_term": "Fall 2026",
+        "applicant_name": "Priya Nair",
+        "application_id": "NIB-PHD-26-0077-SPEC",
+        "degree_level": "phd",
+        "document_is_specimen": true,
+        "funding_reference": "NIB-FEL-26-0077-SPEC",
+        "institution": "Northbridge Institute of Biosciences",
+        "program": "PhD in Biological Sciences - Molecular Ecology and Genomics",
+        "program_end": "2031-05-23",
+        "program_start": "2026-08-31"
+      },
+      "expected_claims_sha256": "02a6963d0eabd74419098cea21cd7fdde337e7efcddf68362ce6f711c8627ed2",
+      "filename": "02-admission-letter-specimen.pdf",
+      "is_fictional": true,
+      "issue_date": "2026-02-20",
+      "issuer": "Northbridge Institute of Biosciences",
+      "issuer_location": "Doctoral Admissions  /  northbridge-bio.example",
+      "kind": "admission_letter",
+      "page_count": 1,
+      "path": "priya-nair/02-admission-letter-specimen.pdf",
+      "pdf_sha256": "82d96f57c3528c0d14529c0cb7eae490989685a76c999c16b94bd71105582597"
+    },
+    {
+      "document_id": "40764e8a6f51d6ad163295c018de819e",
+      "document_label": "SIX-MONTH SAVINGS STATEMENT",
+      "expected_claims": {
+        "account_holders": [
+          "Priya Nair"
+        ],
+        "account_last_four": "7734",
+        "applicant_name": "Priya Nair",
+        "average_balance_inr": 1138400,
+        "closing_balance_inr": 1176000,
+        "document_is_specimen": true,
+        "opening_balance_inr": 1094000,
+        "statement_end": "2026-05-31",
+        "statement_start": "2025-12-01",
+        "total_credits_inr": 186000,
+        "total_debits_inr": 104000
+      },
+      "expected_claims_sha256": "1901f2ebbcaeb08533b03c274989d3da2da6a8ebf4ab8249fba4bf22f9cc5f4c",
+      "filename": "03-bank-statement-specimen.pdf",
+      "is_fictional": true,
+      "issue_date": "2026-06-02",
+      "issuer": "Coastal Banyan Bank",
+      "issuer_location": "Kochi Learning Branch  /  coastal-banyan.example",
+      "kind": "bank_statement",
+      "page_count": 1,
+      "path": "priya-nair/03-bank-statement-specimen.pdf",
+      "pdf_sha256": "7d6879fa4c623bc83b4d33acda370bf4f9ae2a2ab4310d802cbe74534e4a78ba"
+    },
+    {
+      "document_id": "aacdc4534a4f392accbc94459e781827",
+      "document_label": "GRADUATE FELLOWSHIP AWARD",
+      "expected_claims": {
+        "annual_award_usd": 39600,
+        "applicant_name": "Priya Nair",
+        "coverage_percent": 80,
+        "document_is_specimen": true,
+        "first_year_cost_usd": 49500,
+        "institution": "Northbridge Institute of Biosciences",
+        "maximum_years": 5,
+        "program": "PhD in Biological Sciences - Molecular Ecology and Genomics",
+        "recipient": "Priya Nair",
+        "reference": "NIB-FEL-26-0077-SPEC",
+        "renewal_condition": "satisfactory_academic_progress",
+        "repayment_required": false
+      },
+      "expected_claims_sha256": "a0dbd1311d0de8e068f054d3b05e959b2f5d9607b7844623025b87c6d48a93c8",
+      "filename": "04-graduate-fellowship-award-specimen.pdf",
+      "funding_type": "graduate_fellowship",
+      "is_fictional": true,
+      "issue_date": "2026-03-04",
+      "issuer": "Northbridge Institute of Biosciences",
+      "issuer_location": "Graduate Funding Office  /  northbridge-bio.example",
+      "kind": "funding_evidence",
+      "page_count": 1,
+      "path": "priya-nair/04-graduate-fellowship-award-specimen.pdf",
+      "pdf_sha256": "5811f2c406f202ecb428e0bab1ca13088a420c75c530f9de46bda8d4133eb376"
+    },
+    {
+      "document_id": "8e1b5ab856ded0db16c4c89a043c99f9",
+      "document_label": "CONSOLIDATED ACADEMIC TRANSCRIPT",
+      "expected_claims": {
+        "applicant_name": "Priya Nair",
+        "degrees": [
+          {
+            "cgpa": 9.15,
+            "degree": "BSc Biological Sciences",
+            "semester_gpas": [
+              9.0,
+              9.1,
+              9.2,
+              9.2,
+              9.1,
+              9.3
+            ]
+          },
+          {
+            "cgpa": 9.32,
+            "degree": "MSc Biotechnology",
+            "semester_gpas": [
+              9.2,
+              9.3,
+              9.4,
+              9.38
+            ]
+          }
+        ],
+        "degrees_awarded": true,
+        "document_is_specimen": true,
+        "historical_backlogs": 0,
+        "institution": "Malabar Coast University of Life Sciences",
+        "outstanding_backlogs": 0,
+        "program": "BSc Biological Sciences and MSc Biotechnology",
+        "program_end": "2024-05-31",
+        "program_start": "2019-08-01",
+        "scale": 10
+      },
+      "expected_claims_sha256": "75cbff821dbc150af1be9f863a9bb160c2c7879a261c668e5a374bc1c2806a34",
+      "filename": "05-consolidated-transcript-specimen.pdf",
+      "is_fictional": true,
+      "issue_date": "2024-07-15",
+      "issuer": "Malabar Coast University of Life Sciences",
+      "issuer_location": "Kochi, Kerala  /  mculs.example",
+      "kind": "academic_transcript",
+      "page_count": 1,
+      "path": "priya-nair/05-consolidated-transcript-specimen.pdf",
+      "pdf_sha256": "3cf7c80433ca64a15ef390f4fe1e886eaa5d750465cbd26b3170035ed2f3c7b3"
+    }
+  ],
+  "gap_fill": {
+    "family_abroad": [
+      {
+        "city": "Seattle",
+        "name": "Anjali Nair",
+        "relation": "sister",
+        "since": "2023-10-01",
+        "status": "H1B"
+      }
+    ],
+    "family_ties": "My parents live in Kochi. My father is a retired port engineer and my mother is a school principal.",
+    "funding_explanation": "The institutional fellowship covers USD 39,600 and I am using long-term family education savings for the remaining cost.",
+    "post_study_plan": "I will return to Kerala and build a long-term coastal biodiversity and genomics research program.",
+    "prior_refusals": [],
+    "social_media": [
+      "linkedin.com/in/priya-nair-specimen",
+      "@priyanair_bio_specimen"
+    ],
+    "why_this_university": "Northbridge has a coastal genomics group, an estuary field station, and the population-genomics methods I need for my current research direction."
+  },
+  "generated_at": "2026-07-18T00:00:00Z",
+  "manifest_version": "m2-specimens-v1",
+  "profile_slug": "priya-nair",
+  "stable_ids": {
+    "case_file_id": "122978b0ee0a96013f7544ed1e104c7d",
+    "case_file_version": 1,
+    "firebase_uid": "vv_seed_m2_priya_v1",
+    "organization_id": "19dab64ad4e619804b5c5835fbda5ddb",
+    "organization_slug": "seed-priya-nair",
+    "user_id": "4f99753078bd04955fa3e43e56fc8d0d"
+  }
+}

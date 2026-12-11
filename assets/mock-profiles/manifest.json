@@ -1,0 +1,198 @@
+{
+  "authentication_fixtures": {
+    "accounts": [
+      {
+        "email": "arjun.test@visavoice.test",
+        "firebase_uid": "vv_seed_m2_arjun_v1",
+        "kind": "profile",
+        "organization_id": "ed64892885ce0be5f52b2bd93f78631e",
+        "password_secret_ref": "projects/visavoice-gcp-project/secrets/visavoice-test-arjun-password/versions/latest",
+        "phone_test_fixture": {
+          "number": "+919999990101",
+          "otp": "101101"
+        },
+        "profile_slug": "arjun-mehta",
+        "role": "member",
+        "user_id": "ac84bf3cd52833c4b083b18b871d1ba9"
+      },
+      {
+        "email": "priya.test@visavoice.test",
+        "firebase_uid": "vv_seed_m2_priya_v1",
+        "kind": "profile",
+        "organization_id": "19dab64ad4e619804b5c5835fbda5ddb",
+        "password_secret_ref": "projects/visavoice-gcp-project/secrets/visavoice-test-priya-password/versions/latest",
+        "phone_test_fixture": {
+          "number": "+919999990102",
+          "otp": "102102"
+        },
+        "profile_slug": "priya-nair",
+        "role": "member",
+        "user_id": "4f99753078bd04955fa3e43e56fc8d0d"
+      },
+      {
+        "email": "rohit.test@visavoice.test",
+        "firebase_uid": "vv_seed_m2_rohit_v1",
+        "kind": "profile",
+        "organization_id": "fa84b6788ed3f76fb438f43d2697dbd9",
+        "password_secret_ref": "projects/visavoice-gcp-project/secrets/visavoice-test-rohit-password/versions/latest",
+        "phone_test_fixture": {
+          "number": "+919999990103",
+          "otp": "103103"
+        },
+        "profile_slug": "rohit-sharma",
+        "role": "member",
+        "user_id": "2c8e11df40745d1b121bd8cff21b787c"
+      },
+      {
+        "email": "fresh.test@visavoice.test",
+        "firebase_uid": "vv_seed_m2_fresh_v1",
+        "kind": "fresh",
+        "organization_id": "f3d27d1d2a8401256f62226ce1ce362a",
+        "organization_slug": "seed-fresh-account",
+        "password_secret_ref": "projects/visavoice-gcp-project/secrets/visavoice-test-fresh-password/versions/latest",
+        "phone_test_fixture": {
+          "number": "+919999990104",
+          "otp": "104104"
+        },
+        "role": "member",
+        "state_contract": "no_case_file_no_documents_no_sessions",
+        "user_id": "34af3efcc4016c296106abfbcf24832a"
+      },
+      {
+        "admin_allowlist_secret_ref": "projects/visavoice-gcp-project/secrets/admin-emails/versions/latest",
+        "email": "superadmin.test@visavoice.test",
+        "firebase_uid": "vv_seed_m2_admin_v1",
+        "kind": "superadmin",
+        "organization_id": "d23bc8f1c5f280b15dad11defa71e0f1",
+        "organization_slug": "seed-superadmin",
+        "password_secret_ref": "projects/visavoice-gcp-project/secrets/visavoice-test-superadmin-password/versions/latest",
+        "role": "superadmin",
+        "user_id": "d83b7f128cb5e5bc7b335e1f91fed5d0"
+      }
+    ],
+    "password_contract": {
+      "plaintext_committed": false,
+      "source": "google_secret_manager"
+    },
+    "provider_contract": {
+      "email_password": "enabled",
+      "google": "enabled_separately",
+      "phone": "firebase_test_numbers"
+    }
+  },
+  "browser_fixtures": {
+    "ds160_confirmation": {
+      "document_id": "5c41cb9df2a98ee47d92980d66ed3337",
+      "document_label": "DS-160 INTERVIEW PRACTICE CONFIRMATION",
+      "expected_claims": [
+        {
+          "field_key": "ds160.confirmation.application_id",
+          "page": 1,
+          "value": "AA00SPEC123",
+          "verbatim": "Application ID: AA00SPEC123"
+        },
+        {
+          "field_key": "ds160.confirmation.confirmation_number",
+          "page": 1,
+          "value": "AA00SPEC123",
+          "verbatim": "Confirmation Number: AA00SPEC123"
+        },
+        {
+          "field_key": "ds160.personal.given_names",
+          "page": 1,
+          "value": "PRIYA IMPORTED",
+          "verbatim": "Given Names: PRIYA IMPORTED"
+        },
+        {
+          "field_key": "ds160.personal.surname",
+          "page": 1,
+          "value": "NAIR",
+          "verbatim": "Surname: NAIR"
+        },
+        {
+          "field_key": "ds160.personal.date_of_birth",
+          "page": 1,
+          "value": "2001-09-02",
+          "verbatim": "Date of Birth: 02 SEP 2001"
+        },
+        {
+          "field_key": "ds160.personal.passport_country",
+          "page": 1,
+          "value": "India",
+          "verbatim": "Passport Country: INDIA"
+        },
+        {
+          "field_key": "ds160.personal.passport_number",
+          "page": 1,
+          "value": "NOTVALIDP01",
+          "verbatim": "Passport Number: NOTVALIDP01"
+        },
+        {
+          "field_key": "ds160.travel.purpose",
+          "page": 1,
+          "value": "F-1 student",
+          "verbatim": "Travel Purpose: F-1 STUDENT"
+        }
+      ],
+      "expected_claims_sha256": "8e3bcd9cd393d5b4e3792bbf2dcae3caf5c0f663444f5c10abb5c8928fa38374",
+      "filename": "ds160-confirmation-specimen.pdf",
+      "is_fictional": true,
+      "issue_date": "2026-07-22",
+      "issuer": "VisaVoice QA Artifact Lab",
+      "issuer_location": "Fictional test records  /  visavoice.test",
+      "kind": "ds160_confirmation",
+      "page_count": 1,
+      "path": "ds160-confirmation-specimen.pdf",
+      "pdf_sha256": "26ad4563ee3c18bc9e861bd6bade2a094a869c77cab807ab45f885dc0e7cbcc2"
+    }
+  },
+  "document_contract": {
+    "checksum_algorithm": "sha256",
+    "disclaimer": "Generated for VisaVoice QA. Not valid for admission, banking, immigration, identity, or credit verification.",
+    "logos_or_seals": false,
+    "page_size": "A4",
+    "pages_per_document": 1,
+    "pdf_byte_determinism": "reportlab_invariant_mode_uncompressed_streams",
+    "valid_government_identifiers": false,
+    "watermark": "SPECIMEN - FICTIONAL TRAINING DOCUMENT"
+  },
+  "generated_at": "2026-07-18T00:00:00Z",
+  "generator": "tools/generate_mock_documents.py",
+  "manifest_version": "m2-specimens-v1",
+  "material_discrepancy_contract": {
+    "all_other_material_discrepancies_forbidden": true,
+    "documented_amount_inr": 3800000,
+    "key": "education_loan_amount",
+    "profile_slug": "arjun-mehta",
+    "self_reported_amount_inr": 4000000
+  },
+  "profiles": [
+    {
+      "display_name": "Arjun Mehta",
+      "document_count": 5,
+      "manifest_path": "arjun-mehta/manifest.json",
+      "manifest_sha256": "4eba91661871f44984115ddc5bf4940af85bded0d6d2c869407e4765606a8dd4",
+      "slug": "arjun-mehta"
+    },
+    {
+      "display_name": "Priya Nair",
+      "document_count": 5,
+      "manifest_path": "priya-nair/manifest.json",
+      "manifest_sha256": "6d61530bd2cbb2424dc3b51af0fd0b435c19a36229f0fc3b61412d210b257344",
+      "slug": "priya-nair"
+    },
+    {
+      "display_name": "Rohit Sharma",
+      "document_count": 5,
+      "manifest_path": "rohit-sharma/manifest.json",
+      "manifest_sha256": "d75040faf7a4550ab5507397bcec412e8ce61eba3c45362613df4afe15ea4260",
+      "slug": "rohit-sharma"
+    }
+  ],
+  "totals": {
+    "accounts": 5,
+    "documents": 15,
+    "material_discrepancies": 1,
+    "profiles": 3
+  }
+}

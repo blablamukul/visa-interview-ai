@@ -1,0 +1,292 @@
+{
+  "case_file": {
+    "academics": {
+      "cgpa": "6.82/10",
+      "completion_date": "2024-05-31",
+      "degree": "Bachelor of Business Administration in Logistics and Operations",
+      "gap_years": 0,
+      "gre": null,
+      "historical_backlogs": 2,
+      "ielts": {
+        "listening": 6.0,
+        "overall": 6.0,
+        "reading": 6.5,
+        "speaking": 6.0,
+        "writing": 5.5
+      },
+      "institution": "Aravali College of Commerce and Management",
+      "outstanding_backlogs": 0,
+      "start_date": "2021-08-02"
+    },
+    "admission": {
+      "degree_level": "masters",
+      "institution": "Cedar Vale University",
+      "other_applications": [
+        {
+          "institution": "Greenfield College of Management",
+          "outcome": "admitted"
+        },
+        {
+          "institution": "North Coast University",
+          "outcome": "rejected"
+        }
+      ],
+      "program": "Master of Science in Supply Chain Analytics",
+      "program_end": "2028-05-12",
+      "program_start": "2026-08-17",
+      "ranking_tier": "teaching_focused"
+    },
+    "archetypes": [
+      "prior_refusal",
+      "relative_sponsor",
+      "low_english_score",
+      "backlogs",
+      "teaching_focused_university"
+    ],
+    "completeness_score": 100,
+    "finances": {
+      "first_year_total_usd": 39800,
+      "insurance_and_books_usd": 2500,
+      "living_usd": 13300,
+      "planning_exchange_rate_inr_per_usd": 84,
+      "sponsor_annual_income_inr": 2400000,
+      "sponsor_bank_balance_inr": 4250000,
+      "sponsor_commitment_inr": 3800000,
+      "tuition_usd": 24000
+    },
+    "history": {
+      "prior_us_refusals": [
+        {
+          "date": "2026-02-19",
+          "location": "New Delhi",
+          "prior_institution": "Lakeborough Technical University",
+          "prior_program": "MS in Operations Analytics",
+          "section": "214(b)",
+          "visa_type": "F1"
+        }
+      ],
+      "work_experience": [
+        {
+          "employer": "Pinkstone Components Private Limited",
+          "role": "Logistics Coordinator",
+          "start_date": "2024-07-01"
+        }
+      ]
+    },
+    "identity": {
+      "age": 23,
+      "city": "Jaipur",
+      "date_of_birth": "2002-12-08",
+      "full_name": "Rohit Sharma",
+      "passport_country": "India",
+      "state": "Rajasthan"
+    },
+    "interview_date": "2026-08-03",
+    "ties_and_intent": {
+      "family_abroad": [],
+      "family_in_india": "Parents and younger sister in Jaipur",
+      "post_study_plan": "Return to India for supply-chain analytics roles in mid-sized manufacturing."
+    },
+    "visa_type": "F1"
+  },
+  "consistency": {
+    "material_discrepancies": []
+  },
+  "display_name": "Rohit Sharma",
+  "documents": [
+    {
+      "document_id": "2103be395a08b91c4913a01654810552",
+      "document_label": "STUDENT ELIGIBILITY AND FUNDING SUMMARY",
+      "expected_claims": {
+        "applicant_name": "Rohit Sharma",
+        "citizenship": "India",
+        "date_of_birth": "2002-12-08",
+        "degree_level": "masters",
+        "document_is_specimen": true,
+        "first_year_cost_usd": 39800,
+        "institution": "Cedar Vale University",
+        "planning_exchange_rate_inr_per_usd": 84,
+        "program": "Master of Science in Supply Chain Analytics",
+        "program_end": "2028-05-12",
+        "program_start": "2026-08-17",
+        "specimen_student_reference": "SPEC-N-CVU-260312",
+        "sponsor_funds_inr": 3800000,
+        "sponsor_funds_usd": 45238,
+        "student_id": "CVU-SPEC-260312",
+        "total_available_usd": 45238
+      },
+      "expected_claims_sha256": "0d206a6a22e658b62870366abf3dcc3064633e5a6e19e2fab39adcde3886ff4b",
+      "filename": "01-i20-style-specimen.pdf",
+      "is_fictional": true,
+      "issue_date": "2026-05-20",
+      "issuer": "Cedar Vale University",
+      "issuer_location": "Cedar Vale, Missouri  /  cedar-vale.example",
+      "kind": "i20_style",
+      "page_count": 1,
+      "path": "rohit-sharma/01-i20-style-specimen.pdf",
+      "pdf_sha256": "5add784e9b253d7cf74175dacfbbfa9439489de2705ab203a81e8a5e6e184f5d"
+    },
+    {
+      "document_id": "a3672dd719e39e827ebfc4ea8e26e3ff",
+      "document_label": "GRADUATE ADMISSION LETTER",
+      "expected_claims": {
+        "admission_status": "unconditional",
+        "admission_term": "Fall 2026",
+        "applicant_name": "Rohit Sharma",
+        "application_id": "CVU-GRAD-26-0312-SPEC",
+        "communication_workshop": "recommended_not_required",
+        "degree_level": "masters",
+        "document_is_specimen": true,
+        "institution": "Cedar Vale University",
+        "program": "Master of Science in Supply Chain Analytics",
+        "program_end": "2028-05-12",
+        "program_start": "2026-08-17"
+      },
+      "expected_claims_sha256": "61d166d779ccf8caea8858e9a1750d1429bb5372ce6cec35c53f27489e1ca29b",
+      "filename": "02-admission-letter-specimen.pdf",
+      "is_fictional": true,
+      "issue_date": "2026-03-18",
+      "issuer": "Cedar Vale University",
+      "issuer_location": "Graduate Admissions  /  cedar-vale.example",
+      "kind": "admission_letter",
+      "page_count": 1,
+      "path": "rohit-sharma/02-admission-letter-specimen.pdf",
+      "pdf_sha256": "25941b9be279f022238f5e0d5231ee5d8153b388bd9fb31aee13cff9213b8199"
+    },
+    {
+      "document_id": "74180f3bd2b87984c2a75e77c91969ef",
+      "document_label": "SIX-MONTH SPONSOR STATEMENT",
+      "expected_claims": {
+        "account_holders": [
+          "Rajiv Sharma"
+        ],
+        "account_last_four": "6108",
+        "applicant_name": "Rohit Sharma",
+        "average_balance_inr": 4080000,
+        "closing_balance_inr": 4250000,
+        "document_is_specimen": true,
+        "opening_balance_inr": 3960000,
+        "statement_end": "2026-05-31",
+        "statement_start": "2025-12-01",
+        "total_credits_inr": 1240000,
+        "total_debits_inr": 950000
+      },
+      "expected_claims_sha256": "83cf664edde0d7f1a4dd4d45295e135d680da6f894e1b856871b930e436bde0c",
+      "filename": "03-sponsor-bank-statement-specimen.pdf",
+      "is_fictional": true,
+      "issue_date": "2026-06-01",
+      "issuer": "Bank of Marugadh",
+      "issuer_location": "Jaipur Enterprise Branch  /  bank-marugadh.example",
+      "kind": "bank_statement",
+      "page_count": 1,
+      "path": "rohit-sharma/03-sponsor-bank-statement-specimen.pdf",
+      "pdf_sha256": "f378cfc90c09c9411d275aff07e8c169591d1f898288d759aed101f882961a35"
+    },
+    {
+      "document_id": "43d07876701277344eeab285a7cab08a",
+      "document_label": "SPONSOR SUPPORT UNDERTAKING",
+      "expected_claims": {
+        "annual_income_inr": 2400000,
+        "applicant_name": "Rohit Sharma",
+        "available_balance_inr": 4250000,
+        "commitment_inr": 3800000,
+        "document_is_specimen": true,
+        "institution": "Cedar Vale University",
+        "program": "Master of Science in Supply Chain Analytics",
+        "reference": "PCS-SPONSOR-2026-0312-SPEC",
+        "relationship": "maternal_uncle",
+        "repayment_required": false,
+        "sponsor": "Rajiv Sharma"
+      },
+      "expected_claims_sha256": "bbba27f78f96b65ebfd54d8d95a893020ce53fe2725ecc5cdeaaff61b8391f5d",
+      "filename": "04-sponsor-support-undertaking-specimen.pdf",
+      "funding_type": "sponsor_support",
+      "is_fictional": true,
+      "issue_date": "2026-05-12",
+      "issuer": "Pinkstone Components Private Limited",
+      "issuer_location": "Jaipur, Rajasthan  /  pinkstone-components.example",
+      "kind": "funding_evidence",
+      "page_count": 1,
+      "path": "rohit-sharma/04-sponsor-support-undertaking-specimen.pdf",
+      "pdf_sha256": "efe4234a6bf0ba0cd12e16cdbeb41041415155c1fb130c372179c31d8db921da"
+    },
+    {
+      "document_id": "103ae4e72b9407649b0d109534f37aef",
+      "document_label": "CONSOLIDATED ACADEMIC TRANSCRIPT",
+      "expected_claims": {
+        "applicant_name": "Rohit Sharma",
+        "backlogs": [
+          {
+            "cleared_date": "2022-08-19",
+            "course": "Business Statistics",
+            "status": "cleared"
+          },
+          {
+            "cleared_date": "2023-01-20",
+            "course": "Managerial Accounting",
+            "status": "cleared"
+          }
+        ],
+        "cgpa": 6.82,
+        "degree_awarded": true,
+        "document_is_specimen": true,
+        "historical_backlogs": 2,
+        "institution": "Aravali College of Commerce and Management",
+        "outstanding_backlogs": 0,
+        "program": "Bachelor of Business Administration in Logistics and Operations",
+        "program_end": "2024-05-31",
+        "program_start": "2021-08-02",
+        "scale": 10,
+        "semester_gpas": [
+          6.4,
+          6.1,
+          6.6,
+          6.9,
+          7.2,
+          7.72
+        ]
+      },
+      "expected_claims_sha256": "8769cff1e5c2f2dc9bfb7fef80245407eb63473ee8a538b711d08f1217ee480b",
+      "filename": "05-academic-transcript-specimen.pdf",
+      "is_fictional": true,
+      "issue_date": "2024-06-30",
+      "issuer": "Aravali College of Commerce and Management",
+      "issuer_location": "Jaipur, Rajasthan  /  accm.example",
+      "kind": "academic_transcript",
+      "page_count": 1,
+      "path": "rohit-sharma/05-academic-transcript-specimen.pdf",
+      "pdf_sha256": "97fbc5f4dde4f0bde16f1b352515b931f7fb3e5cc4eb2a449f25f0e3da533be9"
+    }
+  ],
+  "gap_fill": {
+    "family_abroad": [],
+    "family_ties": "My parents and younger sister live in Jaipur.",
+    "post_study_plan": "I will return to India for a supply-chain analytics role with a mid-sized manufacturer. My uncle's company is a possible employer, not a guaranteed job.",
+    "prior_refusals": [
+      {
+        "date": "2026-02-19",
+        "location": "New Delhi",
+        "reflection": "My sponsor explanation and program rationale were vague in that interview.",
+        "section": "214(b)",
+        "visa_type": "F1"
+      }
+    ],
+    "social_media": [
+      "linkedin.com/in/rohit-sharma-specimen",
+      "@rohit_supply_specimen"
+    ],
+    "sponsor_relationship": "Rajiv Sharma is my mother's elder brother. He owns Pinkstone Components and is sponsoring my first year without expecting repayment.",
+    "why_this_university": "Cedar Vale teaches applied inventory forecasting and supplier-risk analysis, which connects directly to my logistics work."
+  },
+  "generated_at": "2026-07-18T00:00:00Z",
+  "manifest_version": "m2-specimens-v1",
+  "profile_slug": "rohit-sharma",
+  "stable_ids": {
+    "case_file_id": "a09bde19bef4e5fdbf46c9de674bd2e1",
+    "case_file_version": 1,
+    "firebase_uid": "vv_seed_m2_rohit_v1",
+    "organization_id": "fa84b6788ed3f76fb438f43d2697dbd9",
+    "organization_slug": "seed-rohit-sharma",
+    "user_id": "2c8e11df40745d1b121bd8cff21b787c"
+  }
+}
